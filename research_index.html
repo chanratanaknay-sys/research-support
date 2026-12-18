@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Research Reading Room</title>
+<meta name="description" content="A friendly library of guides for master's students learning quantitative and qualitative research.">
+<style>
+:root{
+  --bg:#edf0ee; --surface:#f6f8f7; --ink:#26303a; --muted:#5b6772; --line:#d3dad6;
+  --accent:#34597a; --accent-ink:#fff; --focus:#b4691f;
+  --quant:#4a6f94; --qual:#8a5d78; --mixed:#3f7f78; --write:#a1782f;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#181c21; --surface:#20252b; --ink:#cdd3d9; --muted:#95a0ab; --line:#313840;
+  --accent:#8eaccb; --accent-ink:#14181c; --focus:#d9a15c;
+  --quant:#7d9fc4; --qual:#b98aa6; --mixed:#78b0a8; --write:#c9a566;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 var(--sans);transition:background .25s,color .25s}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+.brand{font:700 1.15rem var(--serif);margin-right:auto;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--ink);text-decoration:underline}
+button{font:inherit;cursor:pointer}
+#theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.35rem .8rem;border-radius:999px}
+.hero{padding:3.5rem 0 2rem}
+h1{font:700 clamp(2rem,5vw,3.2rem)/1.15 var(--serif);margin:0 0 .75rem;max-width:20ch}
+.hero p{max-width:60ch;color:var(--muted);font-size:1.1rem;margin:0 0 1.5rem}
+.search{display:flex;gap:.5rem;max-width:36rem}
+.search input{flex:1;padding:.8rem 1rem;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.search input::placeholder{color:var(--muted)}
+h2{font:700 1.6rem var(--serif);margin:0 0 .4rem}
+section{padding:2.2rem 0}
+.lead{color:var(--muted);margin:0 0 1.2rem;max-width:62ch}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.4rem .95rem;border-radius:999px;font-size:.92rem}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1rem}
+.book{background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:6px;padding:1rem 1.1rem}
+.book[data-s="quant"]{--c:var(--quant)}.book[data-s="qual"]{--c:var(--qual)}
+.book[data-s="mixed"]{--c:var(--mixed)}.book[data-s="write"]{--c:var(--write)}
+.call{font-size:.82rem;color:var(--muted);margin:0 0 .2rem}
+.book h3{font:700 1.15rem/1.3 var(--serif);margin:0 0 .4rem}
+.book p{margin:0 0 .6rem;font-size:.97rem}
+details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.95rem}
+details ul{margin:.6rem 0 0;padding-left:1.1rem;font-size:.95rem}
+details li{margin-bottom:.35rem}
+.empty{color:var(--muted);padding:1rem 0}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:.8rem}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.9rem 1rem .9rem 3.4rem;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:1rem;top:.8rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.steps b{font-family:var(--serif);font-size:1.05rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.5rem}
+dl{margin:0}dt{font-weight:700;font-family:var(--serif);margin-top:.9rem}dd{margin:.15rem 0 0;color:var(--muted)}
+.check{list-style:none;padding:0;margin:0 0 1rem}
+.check li{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.check label{display:flex;gap:.7rem;align-items:flex-start;cursor:pointer}
+.check input{margin-top:.4rem;width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.bar{height:.6rem;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.92rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">The Research Reading Room</a>
+  <nav aria-label="Sections"><a href="#shelves">Shelves</a><a href="#roadmap">Roadmap</a><a href="#glossary">Glossary</a><a href="#checklist">Checklist</a></nav>
+  <button id="theme" type="button" aria-label="Switch between day and night mode">Night mode</button>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <h1>A quiet place to learn how research works.</h1>
+  <p>Short, plain-language guides for master's students starting out with quantitative and qualitative research. Browse the shelves, follow the roadmap, or search for a topic.</p>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="q" type="search" placeholder="Search guides and terms, e.g. sampling, coding, p-value" aria-label="Search guides and glossary">
+  </form>
+</div>
+
+<section id="shelves"><div class="wrap">
+  <h2>The shelves</h2>
+  <p class="lead">Each guide has a call number: the shelf, then the level. Open a guide for the key points.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter by shelf"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="none" hidden>No guides match that search. Try a shorter word or choose "All shelves".</p>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+  <h2>Your research roadmap</h2>
+  <p class="lead">Most projects follow this order, though you will loop back to earlier steps as you learn.</p>
+  <ol class="steps">
+    <li><b>Find a topic you can finish.</b> Read widely, then narrow to one problem you can study in your time and with your access.</li>
+    <li><b>Review the literature.</b> Find what is known, what is disputed, and where the gap is.</li>
+    <li><b>Write your research questions.</b> Ask a question your data can actually answer.</li>
+    <li><b>Choose your approach.</b> Numbers, words, or both. Let the question decide, not habit.</li>
+    <li><b>Get ethics approval and collect data.</b> Plan consent, privacy and storage before you start.</li>
+    <li><b>Analyse your data.</b> Use the method you named in your proposal and keep a record of each decision.</li>
+    <li><b>Write up and reflect.</b> Report what you found, what limits it, and what comes next.</li>
+  </ol>
+</div></section>
+
+<section id="glossary"><div class="wrap">
+  <h2>Glossary</h2>
+  <p class="lead">Words your supervisor will use without explaining them.</p>
+  <dl class="two" id="gl"></dl>
+  <p class="empty" id="glnone" hidden>No terms match that search.</p>
+</div></section>
+
+<section id="checklist"><div class="wrap">
+  <h2>Proposal checklist</h2>
+  <p class="lead">Tick items as you finish them. Your progress is saved in this browser.</p>
+  <ul class="check" id="cl"></ul>
+  <div class="bar" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100"><i id="pb"></i></div>
+  <p id="pt" class="lead" style="margin-top:.5rem"></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">These guides are starting points. Always follow your university's rules and your supervisor's advice, and read the original sources for anything you cite.</div></footer>
+
+<script>
+var SHELVES={all:"All shelves",quant:"Quantitative",qual:"Qualitative",mixed:"Mixed methods",write:"Writing and ethics"};
+var CODE={quant:"QN",qual:"QL",mixed:"MM",write:"WR"};
+var LEVEL={1:"Start here",2:"Next step"};
+var R=[
+{s:"quant",l:1,t:"Variables and measurement",d:"What you measure and how, before any statistics.",p:["A variable is anything that changes between people or cases, such as age, score or income.","Levels of measurement: nominal (categories), ordinal (ranked), interval and ratio (numbers). The level decides which tests you can use.","Independent variables are what you think causes change; dependent variables are the outcome.","Check that your measure is reliable (consistent) and valid (measures what you claim)."]},
+{s:"quant",l:1,t:"Sampling for beginners",d:"Who you study, and how many.",p:["Population is everyone you care about; sample is the part you can reach.","Probability sampling (random, stratified) lets you generalise. Convenience sampling is easier but limits what you can claim.","Larger samples reduce chance error, but they do not fix a biased sampling method.","Run a power analysis to estimate the sample size you need. Free tools such as G*Power can do this."]},
+{s:"quant",l:1,t:"Designing a survey",d:"Questions people can answer honestly and clearly.",p:["Ask one thing per question. Avoid 'and' inside a question.","Avoid leading wording and jargon. Pilot the survey with five or more people.","Use consistent answer scales and label every point.","Put sensitive questions late and always allow 'prefer not to say'."]},
+{s:"quant",l:2,t:"Descriptive and inferential statistics",d:"Summarising data versus drawing conclusions.",p:["Descriptive: mean, median, standard deviation, frequencies. Report them first.","Inferential: tests that estimate whether a pattern in your sample likely exists in the population.","Pick the test from your question and data type: t-test or ANOVA for group means, correlation or regression for relationships, chi-square for categories.","Check each test's assumptions, for example normality and independence."]},
+{s:"quant",l:2,t:"Hypotheses, p-values and effect sizes",d:"What 'significant' does and does not mean.",p:["The null hypothesis says there is no effect. A small p-value means your data would be unusual if that were true.","A p-value does not tell you how big or important an effect is. Report an effect size and a confidence interval too.","Decide your significance level (often .05) before you analyse.","Do not run many tests and report only the significant ones."]},
+{s:"qual",l:1,t:"What qualitative research is for",d:"Understanding meaning, experience and context.",p:["Use it when your question asks how, why or what it is like.","Common approaches: phenomenology (lived experience), ethnography (cultures), case study, grounded theory, narrative.","Samples are small and chosen on purpose (purposive sampling) for rich information.","Your role as researcher shapes the study, so write about it openly (reflexivity)."]},
+{s:"qual",l:1,t:"Interviews and focus groups",d:"Collecting spoken data well.",p:["Structured, semi-structured or unstructured: beginners usually do best with semi-structured.","Write a guide of open questions and prompts such as 'Can you tell me more?'","Record with permission, transcribe carefully and remove names.","Stop when new interviews add little new (saturation), and say how you judged that."]},
+{s:"qual",l:2,t:"Thematic analysis step by step",d:"A flexible way to find patterns in text.",p:["Read all your data several times and note first impressions.","Code short segments with labels that describe them.","Group codes into candidate themes and check them against the data.","Name each theme, define it and choose quotes that show it.","Keep a codebook and a reflective journal as your audit trail."]},
+{s:"qual",l:2,t:"Trustworthiness in qualitative work",d:"Rigour without numbers.",p:["Credibility: check findings with participants or colleagues (member checking, peer debriefing).","Transferability: describe context so readers can judge fit to their own setting.","Dependability and confirmability: document every decision so others can follow it.","Use more than one source or method where possible (triangulation)."]},
+{s:"mixed",l:1,t:"Choosing a mixed methods design",d:"Combining numbers and words on purpose.",p:["Convergent: collect both together and compare.","Explanatory sequential: numbers first, interviews to explain them.","Exploratory sequential: interviews first, then a survey to test what you found.","Mixing must answer your question better than one method alone. Otherwise keep it simple."]},
+{s:"write",l:1,t:"Writing a literature review",d:"Synthesising sources instead of listing them.",p:["Organise by theme or argument, not by author.","For each source ask: what did they claim, how, and how strong is the evidence?","Show where studies agree, disagree and leave gaps.","End by explaining how your study fills a gap."]},
+{s:"write",l:1,t:"Writing research questions",d:"Clear, focused and answerable.",p:["Start with a broad topic, then narrow by population, place and time.","Quantitative questions name variables and a relationship. Qualitative questions ask how or what in open terms.","One to three questions is usually enough for a master's project.","Test each one: could I gather data to answer this?"]},
+{s:"write",l:1,t:"Structure of a research proposal",d:"What your supervisor expects to see.",p:["Title, background and problem, aim and questions.","Brief literature review and theoretical framework.","Methodology: design, sample, data collection, analysis, ethics.","Timeline, resources and references."]},
+{s:"write",l:2,t:"Research ethics essentials",d:"Protecting participants and your own work.",p:["Informed consent: tell people the purpose, what they will do, risks and their right to withdraw.","Protect privacy: anonymise data and store it securely.","Seek approval from your ethics committee before collecting data.","Avoid plagiarism by citing every idea you did not produce yourself."]},
+{s:"write",l:1,t:"Referencing and managing sources",d:"Keep track from day one.",p:["Use a reference manager such as Zotero (free) from the first article you read.","Follow the style your department requires (APA, Harvard, Chicago, etc.).","Save a short note for every source on why it matters.","Cite the original source, not a summary of it, when you can."]}
+];
+var G=[["Hypothesis","A testable statement about a relationship between variables."],["Reliability","How consistent a measure or result is when repeated."],["Validity","Whether a study measures or explains what it claims to."],["Population","The whole group you want to learn about."],["Sample","The part of the population you actually study."],["Coding","Labelling pieces of qualitative data to describe what they contain."],["Theme","A pattern of meaning that runs across your qualitative data."],["Saturation","The point at which new data stops adding new insight."],["Triangulation","Using several sources, methods or researchers to check a finding."],["Reflexivity","Reflecting on how your own views and role shape the research."],["Confounding variable","An outside factor that affects both cause and outcome and can mislead you."],["Epistemology","Your view of what counts as knowledge, which shapes your method choices."]];
+var C=["Topic narrowed to a question I can answer","Two or three research questions written","Key sources saved in a reference manager","Literature review outline drafted","Approach chosen and justified (quantitative, qualitative or mixed)","Sample and recruitment plan described","Data collection tools drafted and piloted","Analysis method named","Ethics form completed","Timeline agreed with my supervisor"];
+
+var shelf="all",q="";
+var $=function(id){return document.getElementById(id)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+function chips(){
+  $("chips").innerHTML=Object.keys(SHELVES).map(function(k){
+    return '<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+(k===shelf)+'">'+SHELVES[k]+'</button>'}).join("");
+}
+function match(text){return !q||text.toLowerCase().indexOf(q)>-1}
+function render(){
+  var n=0;
+  $("grid").innerHTML=R.map(function(b,i){
+    var hay=b.t+" "+b.d+" "+b.p.join(" ");
+    if((shelf!=="all"&&b.s!==shelf)||!match(hay))return"";
+    n++;
+    return '<article class="book" data-s="'+b.s+'"><p class="call">'+CODE[b.s]+' '+b.l+' · '+LEVEL[b.l]+'</p><h3>'+b.t+'</h3><p>'+b.d+'</p><details><summary>Key points</summary><ul>'+b.p.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></details></article>';
+  }).join("");
+  $("none").hidden=n>0;
+  var g=0;
+  $("gl").innerHTML=G.map(function(x){
+    if(!match(x[0]+" "+x[1]))return"";g++;
+    return"<div><dt>"+x[0]+"</dt><dd>"+x[1]+"</dd></div>"}).join("");
+  $("glnone").hidden=g>0;
+}
+$("chips").addEventListener("click",function(e){
+  var k=e.target.getAttribute("data-k");if(!k)return;shelf=k;chips();render();
+});
+$("q").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();render()});
+
+/* checklist */
+var done={};
+try{done=JSON.parse(store("rrr-checks")||"{}")||{}}catch(e){done={}}
+function progress(){
+  var n=C.filter(function(_,i){return done[i]}).length,pct=Math.round(n/C.length*100);
+  $("pb").style.width=pct+"%";$("pb").parentNode.setAttribute("aria-valuenow",pct);
+  $("pt").textContent=n+" of "+C.length+" steps done";
+}
+$("cl").innerHTML=C.map(function(t,i){
+  return '<li><label><input type="checkbox" data-i="'+i+'"'+(done[i]?" checked":"")+'><span>'+t+'</span></label></li>'}).join("");
+$("cl").addEventListener("change",function(e){
+  var i=e.target.getAttribute("data-i");if(i===null)return;
+  done[i]=e.target.checked;store("rrr-checks",JSON.stringify(done));progress();
+});
+
+/* theme */
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  $("theme").textContent=t==="dark"?"Day mode":"Night mode";
+  store("rrr-theme",t);
+}
+var saved=store("rrr-theme");
+setTheme(saved||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+$("theme").addEventListener("click",function(){
+  setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+});
+
+chips();render();progress();
+</script>
+</body>
+</html>
