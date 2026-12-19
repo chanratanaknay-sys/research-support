@@ -10,7 +10,12 @@ function qp(name){try{return new URLSearchParams(location.search).get(name)||""}
 
 function setTheme(t){
   document.documentElement.setAttribute("data-theme",t);
-  var b=$("theme");if(b)b.textContent=t==="dark"?"Day mode":"Night mode";
+  var b=$("theme");
+  if(b){
+    b.textContent=t==="dark"?"\u{1F319}":"\u2600\uFE0F";
+    b.setAttribute("aria-label",t==="dark"?"Switch to day mode":"Switch to night mode");
+    b.setAttribute("title",t==="dark"?"Switch to day mode":"Switch to night mode");
+  }
   store("rrr-theme",t);
 }
 function initTheme(){
@@ -24,9 +29,11 @@ function initTheme(){
 function renderHeader(current){
   var host=$("site-header");if(!host)return;
   var nav=PAGES.map(function(p){return '<a href="'+p[0]+'"'+(p[0]===current?' aria-current="page"':'')+'>'+p[1]+'</a>'}).join("");
-  host.innerHTML='<div class="wrap"><a class="brand" href="index.html">The Research Reading Room</a>'+
-    '<nav aria-label="Sections">'+nav+'</nav>'+
-    '<button id="theme" type="button" aria-label="Switch between day and night mode">Night mode</button></div>';
+  host.innerHTML='<div class="wrap header-top">'+
+      '<a class="brand" href="index.html">The Research Reading Room</a>'+
+      '<button id="theme" class="theme-toggle" type="button"></button>'+
+    '</div>'+
+    '<div class="wrap"><nav class="topnav" aria-label="Sections">'+nav+'</nav></div>';
   initTheme();
 }
 function renderFooter(){
