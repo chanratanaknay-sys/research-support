@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelves — The Research Reading Room</title>
+<script>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("rrr-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap page">
+  <h1>The shelves</h1>
+  <p class="lead">Each guide has a call number: the shelf, then the level. Open a guide for the key points.</p>
+  <div class="search" style="max-width:28rem;margin-bottom:1rem">
+    <input id="q" type="search" placeholder="Search this shelf" aria-label="Search guides" autocomplete="off">
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by shelf"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="none" hidden>No guides match that search. Try a shorter word or choose "All shelves".</p>
+</main>
+<footer id="site-footer"></footer>
+
+<script src="app.js"></script>
+<script>
+App.renderHeader("shelves.html");
+App.renderFooter();
+var $=App.$,R=App.R,SHELVES=App.SHELVES,CODE=App.CODE,LEVEL=App.LEVEL;
+var shelf="all",q=(App.qp("q")||"").toLowerCase();
+$("q").value=App.qp("q")||"";
+var SH=Object.assign({all:"All shelves"},SHELVES);
+
+function chips(){
+  $("chips").innerHTML=Object.keys(SH).map(function(k){
+    return '<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+(k===shelf)+'">'+SH[k]+'</button>'}).join("");
+}
+function match(text){return !q||text.toLowerCase().indexOf(q)>-1}
+function render(){
+  var n=0;
+  $("grid").innerHTML=R.map(function(b){
+    var hay=b.t+" "+b.d+" "+b.p.join(" ");
+    if((shelf!=="all"&&b.s!==shelf)||!match(hay))return"";
+    n++;
+    return '<article class="book" data-s="'+b.s+'"><p class="call">'+CODE[b.s]+' '+b.l+' \u00b7 '+LEVEL[b.l]+'</p><h3>'+b.t+'</h3><p>'+b.d+'</p><details><summary>Key points</summary><ul>'+b.p.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></details></article>';
+  }).join("");
+  $("none").hidden=n>0;
+}
+$("chips").addEventListener("click",function(e){
+  var k=e.target.getAttribute("data-k");if(!k)return;shelf=k;chips();render();
+});
+$("q").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();render()});
+chips();render();
+</script>
+</body>
+</html>

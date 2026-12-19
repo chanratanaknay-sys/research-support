@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision helper — The Research Reading Room</title>
+<script>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("rrr-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap page">
+  <h1>Which approach suits me?</h1>
+  <p class="lead">Answer three questions for a starting suggestion. Your supervisor has the final say.</p>
+  <div class="card" style="max-width:36rem">
+    <label for="q1">What does your research question ask?</label>
+    <select id="q1">
+      <option value="q">Measure, compare or relate numbers</option>
+      <option value="l">Understand experiences and meanings</option>
+      <option value="m">Explain numbers with stories, or explore first and then test</option>
+    </select>
+    <label for="q2">How many participants can you realistically reach?</label>
+    <select id="q2">
+      <option value="s">Fewer than 30</option>
+      <option value="m">30 to 100</option>
+      <option value="b">More than 100</option>
+    </select>
+    <label for="q3">If you use numbers, what will you do with them?</label>
+    <select id="q3">
+      <option value="c2">Compare two groups</option>
+      <option value="c3">Compare three or more groups</option>
+      <option value="r">Look at relationships or predict an outcome</option>
+      <option value="k">Compare categories (yes/no, type)</option>
+    </select>
+    <p class="out" id="out" aria-live="polite"></p>
+  </div>
+  <p class="small" style="margin-top:1rem">See the <a href="shelves.html">Shelves</a> page for guides matching your suggestion.</p>
+</main>
+<footer id="site-footer"></footer>
+<script src="app.js"></script>
+<script>
+App.renderHeader("helper.html");
+App.renderFooter();
+var $=App.$;
+function helper(){
+ var a=$("q1").value,s=$("q2").value,t=$("q3").value,o;
+ var test={c2:"an independent or paired t-test",c3:"one-way ANOVA with post hoc tests",r:"correlation or regression",k:"a chi-square test"}[t];
+ if(a==="q")o="Suggestion: a quantitative approach, using a survey or an experiment. "+{s:"With fewer than 30 people, tests have little power. Consider a descriptive study, non-parametric tests, or adding interviews.",m:"This is enough for simple comparisons and correlations if the effect is not tiny. Check power with the sample size calculators.",b:"This is a good size for regression, ANOVA and factor analysis."}[s]+" Likely analysis: "+test+".";
+ else if(a==="l")o="Suggestion: a qualitative approach, using semi-structured interviews or a case study, analysed with thematic analysis (or grounded theory if you want to build a theory). "+{s:"This size fits well. Roughly 8 to 20 interviews is common; stop when new interviews add little (saturation).",m:"This is more than most qualitative projects need. Sample on purpose, or use open-ended questionnaire items.",b:"This is too many for interviews. Use a survey with open questions, or interview a purposive subsample."}[s];
+ else o="Suggestion: mixed methods, with an explanatory sequential design (a survey first, then interviews to explain the results). "+{s:"This is hard with fewer than 30 people. Consider a mainly qualitative design with simple counts.",m:"This is possible: a survey of 30 to 100 people, then about 5 to 10 interviews.",b:"This is comfortable: a survey, then about 8 to 15 interviews."}[s]+" Mixed methods take more time, so check your timeline.";
+ $("out").textContent=o;
+}
+["q1","q2","q3"].forEach(function(id){$(id).addEventListener("change",helper)});
+helper();
+</script>
+</body>
+</html>

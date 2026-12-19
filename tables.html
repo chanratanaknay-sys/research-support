@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stat tables — The Research Reading Room</title>
+<script>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("rrr-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap page">
+  <h1>t-test, z-test and p-value tables</h1>
+  <p class="lead">These diagrams and tables are generated directly from the standard statistical formulas, so you can check any value against the <a href="calculators.html">calculators</a>.</p>
+  <div class="diagwrap" id="diagrams"></div>
+  <div id="ttable"></div>
+  <div id="ztable"></div>
+  <div id="ptable"></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="app.js"></script>
+<script>
+App.renderHeader("tables.html");
+App.renderFooter();
+var p2=App.p2,phi=App.phi,critical=App.critical;
+
+/* ---- diagrams ---- */
+function gy(x){return Math.exp(-x*x/2)}
+function px(x){return 200+x*48}
+function py(y){return 145-y*115}
+function curvePts(a,b,step){var s="",x;for(x=a;x<=b+1e-9;x+=step)s+=(x===a?"M":"L")+px(x).toFixed(1)+","+py(gy(x)).toFixed(1)+" ";return s}
+function shade(a,b){return "M"+px(a).toFixed(1)+",145 "+curvePts(a,b,.1)+"L"+px(b).toFixed(1)+",145 Z"}
+function diagram(title,cuts,oneTail){
+ var curve=curvePts(-3.6,3.6,.1);
+ var shadePaths=cuts.map(function(c){return '<path fill="var(--accent)" opacity="0.35" d="'+shade(c[0],c[1])+'"/>'}).join("");
+ var cutVals=[];cuts.forEach(function(c){[c[0],c[1]].forEach(function(v){if(Math.abs(v)<3.5&&cutVals.indexOf(v)===-1)cutVals.push(v)})});
+ var lines=cutVals.map(function(v){return '<line x1="'+px(v).toFixed(1)+'" y1="28" x2="'+px(v).toFixed(1)+'" y2="145" stroke="var(--muted)" stroke-dasharray="4 3"/><text x="'+px(v).toFixed(1)+'" y="160" text-anchor="middle" font-size="12" fill="var(--muted)">'+v+'</text>'}).join("");
+ return '<div class="diag"><svg viewBox="0 0 400 170" role="img" aria-label="'+title+'">'+
+  '<line x1="25" y1="145" x2="375" y2="145" stroke="var(--line)"/>'+shadePaths+
+  '<path d="'+curve+'" fill="none" stroke="var(--ink)" stroke-width="2"/>'+lines+
+  '<text x="200" y="100" text-anchor="middle" font-size="12" fill="var(--ink)">Fail to reject H\u2080</text>'+
+  (oneTail?'<text x="320" y="65" text-anchor="middle" font-size="12" fill="var(--ink)">Reject H\u2080</text>':
+   '<text x="60" y="65" text-anchor="middle" font-size="12" fill="var(--ink)">Reject H\u2080</text><text x="340" y="65" text-anchor="middle" font-size="12" fill="var(--ink)">Reject H\u2080</text>')+
+  '</svg></div>';
+}
+document.getElementById("diagrams").innerHTML=
+ '<div>'+diagram("Two-tailed test at alpha .05",[[-3.6,-1.96,1],[1.96,3.6,1]],false)+'<p class="small">Two-tailed test, \u03b1 = .05. Each shaded tail holds \u03b1/2 = .025. Reject H\u2080 if your statistic falls beyond \u00b11.96.</p></div>'+
+ '<div>'+diagram("One-tailed test at alpha .05",[[1.645,3.6,1]],true)+'<p class="small">One-tailed test, \u03b1 = .05, testing a rise. The whole \u03b1 sits in one tail. Reject H\u2080 only if your statistic exceeds 1.645 in the predicted direction.</p></div>';
+
+/* ---- t-table ---- */
+var oneTails=[.10,.05,.025,.01,.005],twoTails=[.20,.10,.05,.02,.01];
+var dfs=[1,2,3,4,5,6,7,8,9,10,12,15,18,20,24,30,40,60,120];
+(function(){
+ var head='<tr><th>df</th>'+oneTails.map(function(a){return'<th>\u03b1 = '+a+' (one-tail)</th>'}).join("")+'</tr>'+
+  '<tr><th></th>'+twoTails.map(function(a){return'<th>\u03b1 = '+a+' (two-tail)</th>'}).join("")+'</tr>';
+ var rows=dfs.map(function(df){
+  return'<tr><th scope="row">'+df+'</th>'+twoTails.map(function(a){return'<td>'+critical("t",df,a).toFixed(3)+'</td>'}).join("")+'</tr>'}).join("");
+ rows+='<tr><th scope="row">\u221e (z)</th>'+twoTails.map(function(a){return'<td>'+critical("z",0,a).toFixed(3)+'</td>'}).join("")+'</tr>';
+ document.getElementById("ttable").innerHTML='<div class="tablewrap"><table class="stat"><caption>Critical values of t (and z for df = \u221e)</caption><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div>'+
+  '<p class="small">Find your degrees of freedom (df) in the left column and your \u03b1 level along the top, matching one-tail or two-tail to your hypothesis. If your test statistic is larger than the table value, the result is significant at that \u03b1 level.</p>';
+})();
+
+/* ---- z-table ---- */
+(function(){
+ var cols=[];for(var c=0;c<10;c++)cols.push(c/100);
+ var head='<tr><th>z</th>'+cols.map(function(c){return'<th>'+c.toFixed(2).replace("0.",".")+'</th>'}).join("")+'</tr>';
+ var rows="",r;
+ for(r=0;r<=34;r++){
+  var base=r/10;
+  rows+='<tr><th scope="row">'+base.toFixed(1)+'</th>'+cols.map(function(c){return'<td>'+phi(base+c).toFixed(4)+'</td>'}).join("")+'</tr>';
+ }
+ document.getElementById("ztable").innerHTML='<div class="tablewrap"><table class="stat"><caption>Standard normal (z) table \u2014 area to the left of z</caption><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div>'+
+  '<p class="small">Find the first decimal of z in the left column and the second decimal along the top. The value is the proportion of the distribution below that z. For a negative z, use symmetry: area = 1 minus the value for the positive z.</p>';
+})();
+
+/* ---- p-value table ---- */
+(function(){
+ var rows=[[0.10,"Weak evidence against H\u2080. Often treated as not significant."],
+  [0.05,"The most common cut-off. Below this, results are usually called statistically significant."],
+  [0.01,"Strong evidence against H\u2080."],
+  [0.001,"Very strong evidence against H\u2080."]];
+ var body=rows.map(function(x){return'<tr><td>p < '+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join("");
+ document.getElementById("ptable").innerHTML='<div class="tablewrap"><table class="stat" style="min-width:0"><caption>Reading a p-value</caption><thead><tr><th>Range</th><th>Common interpretation</th></tr></thead><tbody>'+body+'</tbody></table></div>'+
+  '<p class="small">A p-value is not the probability that H\u2080 is true, and it says nothing about the size of an effect. Always report it alongside an effect size and, where possible, a confidence interval.</p>';
+})();
+</script>
+</body>
+</html>

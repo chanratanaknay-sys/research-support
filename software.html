@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software help — The Research Reading Room</title>
+<script>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("rrr-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap page">
+  <h1>Software help</h1>
+  <p class="lead">Free options are listed beside the paid ones. Ask your library which licences your university already provides.</p>
+  <div class="grid" id="sw"></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="app.js"></script>
+<script>
+App.renderHeader("software.html");
+App.renderFooter();
+document.getElementById("sw").innerHTML=App.SW.map(function(x){
+  return '<div class="card"><h3>'+x[0]+'</h3><p>'+x[1]+'</p><p class="small">'+x[2]+'</p><p><a href="'+x[3]+'" target="_blank" rel="noopener noreferrer">Visit site (opens in a new tab)</a></p></div>';
+}).join("");
+</script>
+</body>
+</html>

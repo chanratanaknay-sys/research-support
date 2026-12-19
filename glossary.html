@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary — The Research Reading Room</title>
+<script>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("rrr-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap page">
+  <h1>Glossary</h1>
+  <p class="lead">Words your supervisor will use without explaining them.</p>
+  <div class="search" style="max-width:28rem;margin-bottom:1.2rem">
+    <input id="q" type="search" placeholder="Search terms" aria-label="Search glossary" autocomplete="off">
+  </div>
+  <dl class="two" id="gl"></dl>
+  <p class="empty" id="glnone" hidden>No terms match that search.</p>
+</main>
+<footer id="site-footer"></footer>
+<script src="app.js"></script>
+<script>
+App.renderHeader("glossary.html");
+App.renderFooter();
+var $=App.$,G=App.G,q=(App.qp("q")||"").toLowerCase();
+$("q").value=App.qp("q")||"";
+function render(){
+  var n=0;
+  $("gl").innerHTML=G.map(function(x){
+    if(q && (x[0]+" "+x[1]).toLowerCase().indexOf(q)===-1)return"";
+    n++;
+    return "<div><dt>"+x[0]+"</dt><dd>"+x[1]+"</dd></div>"}).join("");
+  $("glnone").hidden=n>0;
+}
+$("q").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();render()});
+render();
+</script>
+</body>
+</html>

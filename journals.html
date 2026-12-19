@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journals &amp; data — The Research Reading Room</title>
+<script>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("rrr-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap page">
+  <h1>Directories to journals, databases and data</h1>
+  <p class="lead">Start with your university library, which often gives you free full-text access to journals that would otherwise be paywalled. These directories help you find journals, articles and datasets on your own.</p>
+  <div id="jd"></div>
+  <h4 class="grouphead">Databases and open datasets</h4>
+  <div class="jgrid" id="lk"></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="app.js"></script>
+<script>
+App.renderHeader("journals.html");
+App.renderFooter();
+function cards(list){return list.map(function(x){
+  return '<div class="card"><h3 style="font-size:1rem">'+x[0]+'</h3><p style="font-size:.92rem">'+x[1]+'</p><p><a href="'+x[2]+'" target="_blank" rel="noopener noreferrer">Visit site (opens in a new tab)</a></p></div>';
+}).join("")}
+var host=document.getElementById("jd"),html="";
+Object.keys(App.JD).forEach(function(k){
+  html+='<h4 class="grouphead">'+k+'</h4><div class="jgrid">'+cards(App.JD[k])+'</div>';
+});
+host.innerHTML=html;
+document.getElementById("lk").innerHTML=cards(App.LK);
+</script>
+</body>
+</html>
