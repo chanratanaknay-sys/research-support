@@ -11,72 +11,19 @@
 <div id="site-header"></div>
 <main class="wrap page">
   <h1>Calculators</h1>
-  <p class="lead">Quick estimates for learning and planning. For your final analysis, confirm results in statistical software.</p>
-  <div class="grid" id="calcs">
-    <div class="card"><h3>P-value from a test statistic</h3>
-      <label for="c_pd">Test</label><select id="c_pd"><option value="t">t-test</option><option value="z">z-test</option></select>
-      <label for="c_ps">Test statistic (t or z)</label><input id="c_ps" type="number" step="any" value="2.1">
-      <label for="c_pf">Degrees of freedom (t-test only)</label><input id="c_pf" type="number" step="any" value="30">
-      <label for="c_pt">Tails</label><select id="c_pt"><option value="2">Two-tailed</option><option value="1">One-tailed</option></select>
-      <label for="c_pa">Significance level (\u03b1)</label><input id="c_pa" type="number" step="any" value="0.05">
-      <p class="out" id="c_po" aria-live="polite"></p>
-    </div>
-    <div class="card"><h3>Critical value</h3>
-      <label for="c_kd">Test</label><select id="c_kd"><option value="t">t-test</option><option value="z">z-test</option></select>
-      <label for="c_ka">Significance level (\u03b1)</label><input id="c_ka" type="number" step="any" value="0.05">
-      <label for="c_kt">Tails</label><select id="c_kt"><option value="2">Two-tailed</option><option value="1">One-tailed</option></select>
-      <label for="c_kf">Degrees of freedom (t-test only)</label><input id="c_kf" type="number" step="any" value="30">
-      <p class="out" id="c_ko" aria-live="polite"></p>
-    </div>
-    <div class="card"><h3>Sample size for a survey</h3>
-      <label for="c_sc">Confidence level</label><select id="c_sc"><option value="95">95%</option><option value="90">90%</option><option value="99">99%</option></select>
-      <label for="c_se">Margin of error (%)</label><input id="c_se" type="number" step="any" value="5">
-      <label for="c_sn">Population size (leave blank if unknown)</label><input id="c_sn" type="number" step="any" value="">
-      <label for="c_sp">Expected proportion (%). Use 50 if unsure</label><input id="c_sp" type="number" step="any" value="50">
-      <p class="out" id="c_so" aria-live="polite"></p>
-    </div>
-    <div class="card"><h3>Sample size to compare two groups</h3>
-      <label for="c_ed">Expected effect size (Cohen's d: 0.2 small, 0.5 medium, 0.8 large)</label><input id="c_ed" type="number" step="any" value="0.5">
-      <label for="c_ea">Significance level (\u03b1)</label><select id="c_ea"><option value="0.05">0.05</option><option value="0.01">0.01</option></select>
-      <label for="c_ep">Power</label><select id="c_ep"><option value="80">80%</option><option value="90">90%</option><option value="95">95%</option></select>
-      <p class="out" id="c_eo" aria-live="polite"></p>
-    </div>
-  </div>
+  <p class="lead">Pick a calculator below. Each opens on its own page with just that tool, clear instructions and a reset option. For your final analysis, always confirm results in statistical software.</p>
+  <div class="calcgrid" id="calcs"></div>
 </main>
 <footer id="site-footer"></footer>
 <script src="app.js"></script>
 <script>
 App.renderHeader("calculators.html");
 App.renderFooter();
-var $=App.$,p2=App.p2,critical=App.critical;
-function v(id){return parseFloat($(id).value)}
-function calc(){
- var x=v("c_ps"),df=v("c_pf"),a=v("c_pa"),d=$("c_pd").value,tl=+$("c_pt").value,o,p,ps;
- if(isNaN(x)||isNaN(a)||(d==="t"&&!(df>0)))o="Enter a test statistic, \u03b1"+(d==="t"?" and degrees of freedom":"")+".";
- else{p=p2(d,x,df);if(tl===1)p/=2;ps=p<1e-4?"p < .0001":"p = "+p.toFixed(4);
-  o=ps+(tl===1?" (one-tailed; assumes the effect is in the direction you predicted)":"")+". "+(p<a?"This is below \u03b1 = "+a+", so reject the null hypothesis.":"This is not below \u03b1 = "+a+", so you do not reject the null hypothesis.")}
- $("c_po").textContent=o;
-
- var ka=v("c_ka"),kf=v("c_kf"),kd=$("c_kd").value,kt=+$("c_kt").value,m=0;
- if(!(ka>0&&ka<1)||(kt===1&&ka>=.5)||(kd==="t"&&!(kf>0)))o="Enter \u03b1 between 0 and 1"+(kt===1?" (below .5 for one tail)":"")+(kd==="t"?" and degrees of freedom":"")+".";
- else{m=critical(kd,kf,kt===2?ka:2*ka);
-  o="Critical value = "+(kt===2?"\u00b1":"")+m.toFixed(3)+(kt===1?" (use the sign that matches your predicted direction)":"")+". Reject the null hypothesis if your statistic is beyond this."}
- $("c_ko").textContent=o;
-
- var z={90:1.645,95:1.96,99:2.576}[$("c_sc").value],e=v("c_se")/100,N=v("c_sn"),pr=v("c_sp")/100,n0,n;
- if(!(e>0&&e<1)||!(pr>0&&pr<1))o="Enter a margin of error and an expected proportion between 0 and 100.";
- else{n0=z*z*pr*(1-pr)/(e*e);n=N>0?n0/(1+(n0-1)/N):n0;
-  o="You need about "+Math.ceil(n)+" completed responses."+(N>0?"":" Population size not given, so this assumes a very large population.")+" Add 10 to 30% for non-response."}
- $("c_so").textContent=o;
-
- var dd=v("c_ed"),za={"0.05":1.96,"0.01":2.576}[$("c_ea").value],zb={80:.8416,90:1.2816,95:1.645}[$("c_ep").value];
- if(!(dd>0))o="Enter an effect size above 0.";
- else{n=Math.ceil(2*Math.pow((za+zb)/dd,2));o="About "+n+" participants per group ("+2*n+" in total) for an independent t-test. This is an estimate; use software such as G*Power for exact figures, and add extra for dropouts."}
- $("c_eo").textContent=o;
-}
-document.getElementById("calcs").addEventListener("input",calc);
-document.getElementById("calcs").addEventListener("change",calc);
-calc();
+document.getElementById("calcs").innerHTML=App.CALCS.map(function(c){
+  return '<a class="calccard" style="--c:var(--'+c.color+')" href="calc-'+c.id+'.html">'+
+    '<span class="calcicon">'+c.icon+'</span>'+
+    '<span><h3>'+c.name+'</h3><p>'+c.desc+'</p></span></a>';
+}).join("");
 </script>
 </body>
 </html>

@@ -83,6 +83,11 @@ var dfs=[1,2,3,4,5,6,7,8,9,10,12,15,18,20,24,30,40,60,120];
  document.getElementById("ptable").innerHTML='<div class="tablewrap"><table class="stat" style="min-width:0"><caption>Reading a p-value</caption><thead><tr><th>Range</th><th>Common interpretation</th></tr></thead><tbody>'+body+'</tbody></table></div>'+
   '<p class="small">A p-value is not the probability that H\u2080 is true, and it says nothing about the size of an effect. Always report it alongside an effect size and, where possible, a confidence interval.</p>';
 })();
+
+/* ---- touch-friendly cell highlighting (hover/focus handled in CSS) ---- */
+document.querySelectorAll("#ttable .tablewrap, #ztable .tablewrap, #ptable .tablewrap").forEach(function(el){
+  App.enableCellTouch(el);
+});
 </script>
 </body>
 </html>

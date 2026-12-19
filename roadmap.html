@@ -3,27 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roadmap — The Research Reading Room</title>
+<title>Roadmap & checklist — The Research Reading Room</title>
 <script>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("rrr-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}})();</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="site-header"></div>
 <main class="wrap page">
-  <h1>Your research roadmap</h1>
-  <p class="lead">Most projects follow this order, though you will loop back to earlier steps as you learn.</p>
-  <ol class="steps">
-    <li><b>Find a topic you can finish.</b> Read widely, then narrow to one problem you can study in your time and with your access.</li>
-    <li><b>Review the literature.</b> Find what is known, what is disputed, and where the gap is.</li>
-    <li><b>Write your research questions.</b> Ask a question your data can actually answer.</li>
-    <li><b>Choose your approach.</b> Numbers, words, or both. Let the question decide, not habit.</li>
-    <li><b>Get ethics approval and collect data.</b> Plan consent, privacy and storage before you start.</li>
-    <li><b>Analyse your data.</b> Use the method you named in your proposal and keep a record of each decision.</li>
-    <li><b>Write up and reflect.</b> Report what you found, what limits it, and what comes next.</li>
-  </ol>
+  <h1>Your research roadmap & checklist</h1>
+  <p class="lead">Most projects follow this order, though you will loop back to earlier steps as you learn. Tick each task as you finish it — your progress is saved in this browser.</p>
+  <div class="bar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" style="margin-bottom:.4rem"><i id="pb"></i></div>
+  <p id="pt" class="small" style="margin:0 0 1.4rem"></p>
+  <ol class="steps" id="stages"></ol>
 </main>
 <footer id="site-footer"></footer>
 <script src="app.js"></script>
-<script>App.renderHeader("roadmap.html");App.renderFooter();</script>
+<script>
+App.renderHeader("roadmap.html");
+App.renderFooter();
+var $=App.$,C=App.C,STAGES=App.STAGES,done={};
+try{done=JSON.parse(App.store("rrr-checks")||"{}")||{}}catch(e){done={}}
+
+function taskRow(i){
+  return '<label><input type="checkbox" data-i="'+i+'"'+(done[i]?" checked":"")+'><span'+(done[i]?' class="done"':'')+'>'+C[i]+'</span></label>';
+}
+function render(){
+  $("stages").innerHTML=STAGES.map(function(st){
+    var tasks=st.tasks.length?'<div class="tasks">'+st.tasks.map(taskRow).join("")+'</div>':"";
+    return '<li><b>'+st.t+'</b> '+st.d+tasks+'</li>';
+  }).join("");
+  var n=C.filter(function(_,i){return done[i]}).length,pct=Math.round(n/C.length*100);
+  $("pb").style.width=pct+"%";$("pb").parentNode.setAttribute("aria-valuenow",pct);
+  $("pt").textContent=n+" of "+C.length+" checklist tasks done";
+}
+$("stages").addEventListener("change",function(e){
+  var i=e.target.getAttribute("data-i");if(i===null)return;
+  done[i]=e.target.checked;App.store("rrr-checks",JSON.stringify(done));render();
+});
+render();
+</script>
 </body>
 </html>

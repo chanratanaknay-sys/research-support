@@ -2,39 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Checklist — The Research Reading Room</title>
-<script>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("rrr-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}})();</script>
-<link rel="stylesheet" href="styles.css">
+<meta http-equiv="refresh" content="0; url=roadmap.html">
+<title>Moved — The Research Reading Room</title>
+<link rel="canonical" href="roadmap.html">
 </head>
 <body>
-<div id="site-header"></div>
-<main class="wrap page">
-  <h1>Proposal checklist</h1>
-  <p class="lead">Tick items as you finish them. Your progress is saved in this browser.</p>
-  <ul class="check" id="cl"></ul>
-  <div class="bar" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100"><i id="pb"></i></div>
-  <p id="pt" class="lead" style="margin-top:.5rem"></p>
-</main>
-<footer id="site-footer"></footer>
-<script src="app.js"></script>
-<script>
-App.renderHeader("checklist.html");
-App.renderFooter();
-var $=App.$,C=App.C,done={};
-try{done=JSON.parse(App.store("rrr-checks")||"{}")||{}}catch(e){done={}}
-function progress(){
-  var n=C.filter(function(_,i){return done[i]}).length,pct=Math.round(n/C.length*100);
-  $("pb").style.width=pct+"%";$("pb").parentNode.setAttribute("aria-valuenow",pct);
-  $("pt").textContent=n+" of "+C.length+" steps done";
-}
-$("cl").innerHTML=C.map(function(t,i){
-  return '<li><label><input type="checkbox" data-i="'+i+'"'+(done[i]?" checked":"")+'><span>'+t+'</span></label></li>'}).join("");
-$("cl").addEventListener("change",function(e){
-  var i=e.target.getAttribute("data-i");if(i===null)return;
-  done[i]=e.target.checked;App.store("rrr-checks",JSON.stringify(done));progress();
-});
-progress();
-</script>
+<p>The checklist is now part of the <a href="roadmap.html">Roadmap & checklist</a> page.</p>
 </body>
 </html>

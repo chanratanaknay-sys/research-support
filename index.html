@@ -38,14 +38,13 @@ App.renderFooter();
 
 var CARDS=[
 ["shelves.html","Shelves","Guides to quantitative and qualitative research, by topic and level.","quant"],
-["roadmap.html","Roadmap","The order most research projects follow, step by step.","write"],
-["glossary.html","Glossary","Plain definitions for terms your supervisor won't explain.","qual"],
-["checklist.html","Proposal checklist","Track your progress; it is saved in this browser.","edu"],
-["helper.html","Decision helper","Answer a few questions for a starting suggestion on your approach.","mixed"],
-["calculators.html","Calculators","P-values, critical values and sample size estimates.","quant"],
+["roadmap.html","Roadmap & checklist","The order most projects follow, with a trackable task under every stage.","write"],
+["glossary.html","Glossary","Nearly 70 terms across six categories: academic, education, development, economy, research and statistics.","qual"],
+["helper.html","Decision helper","A guided, multi-step questionnaire that builds a full research-direction recommendation.","mixed"],
+["calculators.html","Calculators","A catalogue of four focused calculators: p-values, critical values and sample sizes.","quant"],
 ["software.html","Software help","Free and paid tools for data collection and analysis.","write"],
 ["journals.html","Journals & data","Directories to journals, databases and open datasets.","qual"],
-["tables.html","Stat tables","t, z and p-value reference tables, with diagrams.","mixed"]
+["tables.html","Stat tables","t, z and p-value reference tables, with interactive cell highlighting.","mixed"]
 ];
 document.getElementById("navgrid").innerHTML=CARDS.map(function(c){
   return '<a class="navcard" style="--c:var(--'+c[3]+')" href="'+c[0]+'"><h2>'+c[1]+'</h2><p>'+c[2]+'</p></a>';

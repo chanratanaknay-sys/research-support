@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group comparison sample size — The Research Reading Room</title>
+<script>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("rrr-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap page">
+  <a class="backlink" href="calculators.html">&#8592; Back to calculators</a>
+  <h1>Group comparison sample size</h1>
+  <p class="lead">Estimate how many participants you need per group to reliably detect an expected effect size with an independent t-test.</p>
+  <div class="card" style="max-width:34rem">
+    <label for="d">Expected effect size (Cohen's d: 0.2 small, 0.5 medium, 0.8 large)</label>
+    <input id="d" type="number" step="any" value="0.5">
+    <label for="a">Significance level (α)</label>
+    <select id="a"><option value="0.05">0.05</option><option value="0.01">0.01</option></select>
+    <label for="p">Power</label>
+    <select id="p"><option value="80">80%</option><option value="90">90%</option><option value="95">95%</option></select>
+    <p class="out" id="out" aria-live="polite"></p>
+    <div class="wizbtns"><button type="button" class="btn" id="reset">Reset</button></div>
+  </div>
+  <p class="small" style="margin-top:1rem">This is an estimate for comparing two independent group means. Use software such as G*Power for exact figures, and add extra participants for expected dropout.</p>
+</main>
+<footer id="site-footer"></footer>
+<script src="app.js"></script>
+<script>
+App.renderHeader("calculators.html");
+App.renderFooter();
+var $=App.$;
+function v(id){return parseFloat($(id).value)}
+function calc(){
+ var dd=v("d"),za={"0.05":1.96,"0.01":2.576}[$("a").value],zb={80:.8416,90:1.2816,95:1.645}[$("p").value],n,o;
+ if(!(dd>0)){$("out").textContent="Enter an effect size above 0.";return}
+ n=Math.ceil(2*Math.pow((za+zb)/dd,2));
+ o="About "+n+" participants per group ("+2*n+" in total) for an independent t-test.";
+ $("out").textContent=o;
+}
+document.querySelector(".card").addEventListener("input",calc);
+document.querySelector(".card").addEventListener("change",calc);
+$("reset").addEventListener("click",function(){$("d").value="0.5";$("a").value="0.05";$("p").value="80";calc()});
+calc();
+</script>
+</body>
+</html>

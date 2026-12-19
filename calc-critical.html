@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical value calculator — The Research Reading Room</title>
+<script>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("rrr-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap page">
+  <a class="backlink" href="calculators.html">&#8592; Back to calculators</a>
+  <h1>Critical value calculator</h1>
+  <p class="lead">Find the cut-off your test statistic must pass, for a chosen test, α level and number of tails.</p>
+  <div class="card" style="max-width:34rem">
+    <label for="d">Test type</label>
+    <select id="d"><option value="t">t-test</option><option value="z">z-test</option></select>
+    <label for="a">Significance level (α)</label>
+    <input id="a" type="number" step="any" value="0.05">
+    <label for="t2">Tails</label>
+    <select id="t2"><option value="2">Two-tailed</option><option value="1">One-tailed</option></select>
+    <label for="f">Degrees of freedom (t-test only)</label>
+    <input id="f" type="number" step="any" value="30">
+    <p class="out" id="out" aria-live="polite"></p>
+    <div class="wizbtns"><button type="button" class="btn" id="reset">Reset</button></div>
+  </div>
+  <p class="small" style="margin-top:1rem">See the <a href="tables.html">stat tables</a> page for the full reference table, or the <a href="calc-pvalue.html">p-value calculator</a> to check a statistic you already have.</p>
+</main>
+<footer id="site-footer"></footer>
+<script src="app.js"></script>
+<script>
+App.renderHeader("calculators.html");
+App.renderFooter();
+var $=App.$,critical=App.critical;
+function v(id){return parseFloat($(id).value)}
+function calc(){
+ var ka=v("a"),kf=v("f"),kd=$("d").value,kt=+$("t2").value,m=0,o;
+ if(!(ka>0&&ka<1)||(kt===1&&ka>=.5)||(kd==="t"&&!(kf>0))){$("out").textContent="Enter \u03b1 between 0 and 1"+(kt===1?" (below .5 for one tail)":"")+(kd==="t"?" and degrees of freedom":"")+".";return}
+ m=critical(kd,kf,kt===2?ka:2*ka);
+ o="Critical value = "+(kt===2?"\u00b1":"")+m.toFixed(3)+(kt===1?" (use the sign that matches your predicted direction)":"")+". Reject the null hypothesis if your statistic is beyond this.";
+ $("out").textContent=o;
+}
+document.querySelector(".card").addEventListener("input",calc);
+document.querySelector(".card").addEventListener("change",calc);
+$("reset").addEventListener("click",function(){$("d").value="t";$("a").value="0.05";$("t2").value="2";$("f").value="30";calc()});
+calc();
+</script>
+</body>
+</html>

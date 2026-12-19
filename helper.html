@@ -10,31 +10,89 @@
 <body>
 <div id="site-header"></div>
 <main class="wrap page">
-  <h1>Which approach suits me?</h1>
-  <p class="lead">Answer three questions for a starting suggestion. Your supervisor has the final say.</p>
-  <div class="card" style="max-width:36rem">
-    <label for="q1">What does your research question ask?</label>
-    <select id="q1">
-      <option value="q">Measure, compare or relate numbers</option>
-      <option value="l">Understand experiences and meanings</option>
-      <option value="m">Explain numbers with stories, or explore first and then test</option>
-    </select>
-    <label for="q2">How many participants can you realistically reach?</label>
-    <select id="q2">
-      <option value="s">Fewer than 30</option>
-      <option value="m">30 to 100</option>
-      <option value="b">More than 100</option>
-    </select>
-    <label for="q3">If you use numbers, what will you do with them?</label>
-    <select id="q3">
-      <option value="c2">Compare two groups</option>
-      <option value="c3">Compare three or more groups</option>
-      <option value="r">Look at relationships or predict an outcome</option>
-      <option value="k">Compare categories (yes/no, type)</option>
-    </select>
-    <p class="out" id="out" aria-live="polite"></p>
+  <h1>Decision helper</h1>
+  <p class="lead">A guided questionnaire for students, researchers and professionals with an initial idea who are unsure how to shape it into a researchable project. Answer five short steps to get a full, structured starting-point recommendation — not a final decision.</p>
+
+  <div class="wizard">
+    <div class="progress-steps">
+      <span id="steplabel">Step 1 of 5</span>
+      <div class="bar"><i id="pb"></i></div>
+    </div>
+
+    <form id="wiz">
+      <fieldset data-step="1">
+        <div class="card">
+          <label for="topic">What subject, issue or field are you interested in?</label>
+          <input id="topic" type="text" placeholder="e.g. teacher feedback and student motivation">
+          <label for="motivation">What is mainly driving this interest?</label>
+          <select id="motivation">
+            <option value="problem">An existing, observed problem</option>
+            <option value="policygap">A gap in current policy or practice</option>
+            <option value="knowledgegap">A gap in what is currently known or studied</option>
+            <option value="interest">Personal or professional interest</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset data-step="2" hidden>
+        <div class="card">
+          <label for="who">Who is affected by this, or who would your research focus on?</label>
+          <input id="who" type="text" placeholder="e.g. secondary school teachers and students">
+          <label for="why">Why does this matter? What makes it worth studying?</label>
+          <input id="why" type="text" placeholder="e.g. it may explain falling engagement scores">
+        </div>
+      </fieldset>
+
+      <fieldset data-step="3" hidden>
+        <div class="card">
+          <label for="purpose">What is your research mainly trying to do?</label>
+          <select id="purpose">
+            <option value="understand">Understand or explore an experience</option>
+            <option value="describe">Describe the current situation</option>
+            <option value="compare">Compare groups, places or time periods</option>
+            <option value="explain">Explain why something happens</option>
+            <option value="evaluate">Evaluate whether something works</option>
+            <option value="predict">Predict or model an outcome</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset data-step="4" hidden>
+        <div class="card">
+          <label for="sample">How many people or cases can you realistically reach?</label>
+          <select id="sample">
+            <option value="s">Fewer than 30</option>
+            <option value="m">30 to 100</option>
+            <option value="b">More than 100</option>
+          </select>
+          <label for="timeframe">What timeframe do you have?</label>
+          <select id="timeframe">
+            <option value="t1">Under 3 months</option>
+            <option value="t2">3 to 6 months</option>
+            <option value="t3">6 to 12 months</option>
+            <option value="t4">Over 12 months</option>
+          </select>
+          <label for="access">How easy is it to access your participants or data?</label>
+          <select id="access">
+            <option value="easy">Easy — already have access</option>
+            <option value="moderate">Moderate — some arrangement needed</option>
+            <option value="difficult">Difficult — access is uncertain or limited</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset data-step="5" hidden>
+        <div class="card" id="review"></div>
+      </fieldset>
+
+      <div class="wizbtns">
+        <button type="button" class="btn" id="back" hidden>Back</button>
+        <button type="button" class="btn primary" id="next">Next</button>
+      </div>
+    </form>
+
+    <div id="recwrap"></div>
   </div>
-  <p class="small" style="margin-top:1rem">See the <a href="shelves.html">Shelves</a> page for guides matching your suggestion.</p>
 </main>
 <footer id="site-footer"></footer>
 <script src="app.js"></script>
@@ -42,16 +100,153 @@
 App.renderHeader("helper.html");
 App.renderFooter();
 var $=App.$;
-function helper(){
- var a=$("q1").value,s=$("q2").value,t=$("q3").value,o;
- var test={c2:"an independent or paired t-test",c3:"one-way ANOVA with post hoc tests",r:"correlation or regression",k:"a chi-square test"}[t];
- if(a==="q")o="Suggestion: a quantitative approach, using a survey or an experiment. "+{s:"With fewer than 30 people, tests have little power. Consider a descriptive study, non-parametric tests, or adding interviews.",m:"This is enough for simple comparisons and correlations if the effect is not tiny. Check power with the sample size calculators.",b:"This is a good size for regression, ANOVA and factor analysis."}[s]+" Likely analysis: "+test+".";
- else if(a==="l")o="Suggestion: a qualitative approach, using semi-structured interviews or a case study, analysed with thematic analysis (or grounded theory if you want to build a theory). "+{s:"This size fits well. Roughly 8 to 20 interviews is common; stop when new interviews add little (saturation).",m:"This is more than most qualitative projects need. Sample on purpose, or use open-ended questionnaire items.",b:"This is too many for interviews. Use a survey with open questions, or interview a purposive subsample."}[s];
- else o="Suggestion: mixed methods, with an explanatory sequential design (a survey first, then interviews to explain the results). "+{s:"This is hard with fewer than 30 people. Consider a mainly qualitative design with simple counts.",m:"This is possible: a survey of 30 to 100 people, then about 5 to 10 interviews.",b:"This is comfortable: a survey, then about 8 to 15 interviews."}[s]+" Mixed methods take more time, so check your timeline.";
- $("out").textContent=o;
+var step=1, TOTAL=5;
+var FIELD_IDS=["topic","motivation","who","why","purpose","sample","timeframe","access"];
+
+function syncProgress(){
+  $("steplabel").textContent="Step "+step+" of "+TOTAL;
+  $("pb").style.width=(step/TOTAL*100)+"%";
 }
-["q1","q2","q3"].forEach(function(id){$(id).addEventListener("change",helper)});
-helper();
+function showStep(n){
+  document.querySelectorAll("fieldset[data-step]").forEach(function(fs){
+    fs.hidden = (+fs.getAttribute("data-step") !== n);
+  });
+  $("back").hidden = n===1;
+  $("next").textContent = n===TOTAL ? "Generate recommendation" : "Next";
+  if(n===TOTAL)renderReview();
+  syncProgress();
+}
+function answers(){
+  var a={};
+  FIELD_IDS.forEach(function(id){var el=$(id);if(el)a[id]=el.value});
+  return a;
+}
+function renderReview(){
+  var a=answers();
+  $("review").innerHTML=
+    "<p><b>Topic:</b> "+(a.topic||"(not given)")+" <button type=\"button\" class=\"btn\" data-goto=\"1\" style=\"padding:.2rem .6rem;font-size:.82rem\">Edit</button></p>"+
+    "<p><b>Who &amp; why:</b> "+(a.who||"(not given)")+" \u2014 "+(a.why||"(not given)")+" <button type=\"button\" class=\"btn\" data-goto=\"2\" style=\"padding:.2rem .6rem;font-size:.82rem\">Edit</button></p>"+
+    "<p><b>Purpose:</b> "+$("purpose").selectedOptions[0].textContent+" <button type=\"button\" class=\"btn\" data-goto=\"3\" style=\"padding:.2rem .6rem;font-size:.82rem\">Edit</button></p>"+
+    "<p><b>Scope:</b> "+$("sample").selectedOptions[0].textContent+" \u00b7 "+$("timeframe").selectedOptions[0].textContent+" \u00b7 "+$("access").selectedOptions[0].textContent+" <button type=\"button\" class=\"btn\" data-goto=\"4\" style=\"padding:.2rem .6rem;font-size:.82rem\">Edit</button></p>"+
+    "<p class=\"small\">Review your answers, then generate your recommendation. You can still come back and change any answer afterwards.</p>";
+}
+$("review") && document.addEventListener("click",function(e){
+  var g=e.target.closest&&e.target.closest("[data-goto]");
+  if(g){step=+g.getAttribute("data-goto");showStep(step)}
+});
+$("back").addEventListener("click",function(){if(step>1){step--;showStep(step)}});
+$("next").addEventListener("click",function(){
+  if(step<TOTAL){step++;showStep(step);return}
+  buildRecommendation();
+});
+showStep(step);
+
+/* ---------------- recommendation engine ---------------- */
+function esc(s){return (s||"").replace(/</g,"&lt;")}
+function buildRecommendation(){
+  var a=answers();
+  var topic=esc(a.topic)||"your topic";
+  var who=esc(a.who)||"the people or cases you study";
+  var why=esc(a.why)||"it has not yet been clearly studied in your context";
+  var purposeLabel=$("purpose").selectedOptions[0].textContent.toLowerCase();
+
+  var qp=0,qq=0;
+  var purposeW={understand:[0,2],describe:[1,1],compare:[2,0],explain:[1,1],evaluate:[1,1],predict:[2,0]};
+  qp+=purposeW[a.purpose][0];qq+=purposeW[a.purpose][1];
+  var sampleW={s:[0,2],m:[1,1],b:[2,0]};
+  qp+=sampleW[a.sample][0];qq+=sampleW[a.sample][1];
+  if(a.access==="difficult")qq+=1; else if(a.access==="easy")qp+=1;
+  if(a.timeframe==="t1")qq+=1; else if(a.timeframe==="t4")qp+=1;
+
+  var design = Math.abs(qp-qq)<=1 ? "mixed" : (qp>qq ? "quantitative" : "qualitative");
+
+  var fieldHint = /educat|teach|learn|pedagog|school|student/i.test(a.topic||"") ? "education"
+    : /develop|poverty|aid|polic|govern|communit/i.test(a.topic||"") ? "development" : "general";
+  var framework = fieldHint==="education"
+    ? "A learning or pedagogical theory relevant to "+topic+" (for example, a theory of motivation, self-efficacy, or constructivist learning theory), confirmed against your own reading."
+    : fieldHint==="development"
+    ? "A theory of change or development-effectiveness framework linking activities related to "+topic+" to the outcomes you expect, confirmed against your own reading."
+    : "A relevant theoretical or conceptual framework from your discipline that names the key concepts in "+topic+" and how they relate \u2014 to be confirmed with your supervisor.";
+
+  var out={};
+  if(design==="quantitative"){
+    var subtype = a.purpose==="compare" ? "comparison" : (a.purpose==="predict"||a.purpose==="explain") ? "regression" : "survey";
+    out.direction="A quantitative study measuring "+topic+" with numerical data collected from "+who+", analysed statistically to "+purposeLabel+".";
+    out.title="An examination of "+topic+" among "+who+": a quantitative study";
+    out.design="Quantitative research, using a "+(subtype==="comparison"?"between-groups comparison design":subtype==="regression"?"correlational / predictive design":"cross-sectional survey design")+".";
+    out.rationale="Your purpose ("+purposeLabel+") combined with a reachable sample of "+$("sample").selectedOptions[0].textContent.toLowerCase()+" points toward evidence that can be measured, compared or generalised with reasonable confidence \u2014 something a purely qualitative approach, with its smaller and purposively chosen samples, would not support as directly. A qualitative add-on remains a reasonable alternative if you later want to explain an unexpected quantitative result.";
+    out.mainQ="To what extent is "+topic+" associated with ["+(subtype==="comparison"?"the groups you are comparing":subtype==="regression"?"the outcome you want to predict":"the current situation")+"] among "+who+"?";
+    out.subQs=["What is the current level or distribution of "+topic+" among "+who+"?","Does "+topic+" differ significantly between the relevant groups or conditions?","What other factors are associated with "+topic+", and how strong is that association?"];
+    out.objectives=["To measure "+topic+" among "+who+" using a structured instrument.","To test whether "+topic+" differs between groups or relates to other variables of interest.","To report findings with appropriate effect sizes and confidence intervals, not p-values alone."];
+    out.theory=framework;
+    out.dataCollection="A structured, piloted questionnaire"+(subtype==="regression"?" or existing administrative/secondary data":"")+" that measures "+topic+" using validated or carefully piloted items.";
+    out.population="Draw your sample from "+who+". With "+$("sample").selectedOptions[0].textContent.toLowerCase()+" reachable, use random or stratified sampling where a sampling frame exists; otherwise document clearly why a convenience sample was used and treat generalisation claims cautiously.";
+    out.analysis=subtype==="comparison"?"An independent-samples t-test (two groups) or one-way ANOVA (three or more groups), with the matching non-parametric test as a backup if your data are not normally distributed.":
+      subtype==="regression"?"Correlation to check the relationship, followed by simple or multiple regression to test prediction, checking regression assumptions first.":
+      "Descriptive statistics (means, percentages, frequencies) plus a basic inferential test where appropriate.";
+    out.limitations=["A "+$("access").selectedOptions[0].textContent.toLowerCase()+" level of access to participants or data may limit your final sample size and how confidently you can generalise.","A "+$("timeframe").selectedOptions[0].textContent.toLowerCase()+" timeframe constrains how large or longitudinal the study can realistically be.","Self-reported or cross-sectional data cannot establish causation on its own."];
+  } else if(design==="qualitative"){
+    var qtype = a.purpose==="describe" ? "case study" : "thematic";
+    out.direction="A qualitative study exploring "+topic+" through the direct experiences and accounts of "+who+".";
+    out.title="Understanding "+topic+" among "+who+": a qualitative study";
+    out.design="Qualitative research, using "+(qtype==="case study"?"a case study design":"semi-structured interviews analysed through thematic analysis")+".";
+    out.rationale="Your purpose ("+purposeLabel+") asks about meaning and experience rather than measurable quantity, and your reachable sample ("+$("sample").selectedOptions[0].textContent.toLowerCase()+") suits an in-depth, purposively sampled qualitative study far better than a quantitative one, which would be statistically underpowered at this size. A quantitative follow-up survey remains a reasonable next step if you later want to see how widely your findings apply.";
+    out.mainQ="How do "+who+" experience and understand "+topic+", and why does this matter given "+why+"?";
+    out.subQs=["What meanings do "+who+" attach to "+topic+"?","What factors, in their own accounts, shape their experience of it?","How, if at all, does this experience vary between different participants?"];
+    out.objectives=["To explore how "+who+" experience and make sense of "+topic+".","To identify recurring themes and any notable differences across participants.","To relate these themes back to the existing literature on "+topic+"."];
+    out.theory=framework;
+    out.dataCollection="Semi-structured interviews (or a small number of focus groups), using an open-ended guide piloted with one or two participants first.";
+    out.population="A purposively selected group from "+who+", sized by saturation rather than a fixed target \u2014 commonly 8 to 20 interviews is enough to notice when new interviews stop adding new insight.";
+    out.analysis="Thematic analysis: familiarisation, coding, generating candidate themes, reviewing them against the data, and naming each final theme with supporting quotations.";
+    out.limitations=["Findings are not intended to generalise statistically beyond "+who+"; they offer depth rather than breadth.","A "+$("access").selectedOptions[0].textContent.toLowerCase()+" level of access may affect how easily you reach a diverse range of participants.","Your own position and assumptions as researcher should be acknowledged (reflexivity), since they can shape both data collection and interpretation."];
+  } else {
+    out.direction="A mixed-methods study combining numerical and experiential evidence on "+topic+" among "+who+".";
+    out.title="Investigating "+topic+" among "+who+": a mixed-methods study";
+    out.design="Mixed-methods research, using an explanatory sequential design (quantitative data first, qualitative data to explain it).";
+    out.rationale="Your answers point in two directions at once: your purpose or sample size suit numerical evidence, while other answers suit depth and explanation. A mixed-methods design lets you measure "+topic+" and then explain any surprising or unclear results through follow-up interviews, which neither approach alone would fully achieve here.";
+    out.mainQ="What is the extent of "+topic+" among "+who+", and how do they explain or experience this in their own words?";
+    out.subQs=["(Quantitative) What is the level of, or relationship involving, "+topic+" among "+who+"?","(Qualitative) How do a subset of "+who+" explain or experience these quantitative results?","How do the two sets of findings agree, disagree, or add to each other?"];
+    out.objectives=["To measure "+topic+" among "+who+" using a structured instrument.","To select a purposive subsample for follow-up interviews based on the quantitative results.","To integrate both sets of findings into a single, richer explanation."];
+    out.theory=framework;
+    out.dataCollection="Phase 1: a structured, piloted questionnaire. Phase 2: semi-structured interviews with a small subsample, informed by the Phase 1 results.";
+    out.population="Phase 1 draws from "+who+" at the scale you indicated ("+$("sample").selectedOptions[0].textContent.toLowerCase()+"); Phase 2 purposively selects around 5 to 10 participants from Phase 1 respondents, chosen to represent contrasting results.";
+    out.analysis="Phase 1: descriptive statistics and a relevant inferential test (t-test, ANOVA, correlation or regression, depending on your question). Phase 2: thematic analysis of interview transcripts, explicitly linked back to the Phase 1 findings.";
+    out.limitations=["Mixed-methods designs take longer and require skills in both approaches; a "+$("timeframe").selectedOptions[0].textContent.toLowerCase()+" timeframe should be checked carefully against this.","Integrating two very different kinds of data well, rather than just presenting them side by side, is the main methodological risk to manage.","A "+$("access").selectedOptions[0].textContent.toLowerCase()+" level of access affects both phases and should be planned for early."];
+  }
+  out.nextSteps=["Discuss this draft direction with your supervisor before treating any part of it as final.","Search the literature specifically on "+topic+" to refine your research questions and theoretical framework.","Draft a one-page proposal using the <a href=\"roadmap.html\">roadmap &amp; checklist</a> page to sequence your next steps.","Check the ethics requirements for your institution before contacting any participants (see the Writing shelf's ethics guide)."];
+
+  var fieldsHTML=[
+    ["Suggested research direction",out.direction],
+    ["Suggested research title",out.title],
+    ["Recommended research design",out.design],
+    ["Research rationale",out.rationale],
+    ["Suggested main research question",out.mainQ],
+    ["Suggested sub-questions",{list:out.subQs}],
+    ["Research objectives",{list:out.objectives}],
+    ["Possible theoretical framework",out.theory],
+    ["Suggested data collection method(s)",out.dataCollection],
+    ["Target population and sampling",out.population],
+    ["Possible data analysis",out.analysis],
+    ["Limitations and considerations",{list:out.limitations}],
+    ["Next steps",{list:out.nextSteps,html:true}]
+  ].map(function(f){
+    var body=typeof f[1]==="string" ? "<p>"+f[1]+"</p>" :
+      "<ul>"+f[1].list.map(function(li){return "<li>"+(f[1].html?li:esc(li))+"</li>"}).join("")+"</ul>";
+    return '<div class="recfield"><h4>'+f[0]+'</h4>'+body+'</div>';
+  }).join("");
+
+  $("recwrap").innerHTML='<div class="recbox"><h2>Your starting research direction</h2>'+
+    '<p class="small">This is a preliminary, generated suggestion based on your answers \u2014 not a final decision. Treat it as a first draft to refine with your supervisor.</p>'+
+    fieldsHTML+
+    '<div class="wizbtns"><button type="button" class="btn" id="restart">Start over</button></div></div>';
+  $("restart").addEventListener("click",function(){
+    document.getElementById("wiz").reset();
+    $("recwrap").innerHTML="";
+    step=1;showStep(step);
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+  if(typeof $("recwrap").scrollIntoView==="function")$("recwrap").scrollIntoView({behavior:"smooth",block:"start"});
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-value calculator — The Research Reading Room</title>
+<script>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("rrr-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap page">
+  <a class="backlink" href="calculators.html">&#8592; Back to calculators</a>
+  <h1>P-value calculator</h1>
+  <p class="lead">Turn a t or z test statistic into a p-value, and see whether it clears your chosen significance level.</p>
+  <div class="card" style="max-width:34rem">
+    <label for="d">Test type</label>
+    <select id="d"><option value="t">t-test</option><option value="z">z-test</option></select>
+    <label for="s">Your test statistic (t or z value)</label>
+    <input id="s" type="number" step="any" value="2.10">
+    <label for="f">Degrees of freedom (t-test only)</label>
+    <input id="f" type="number" step="any" value="30">
+    <label for="t2">Tails</label>
+    <select id="t2"><option value="2">Two-tailed</option><option value="1">One-tailed</option></select>
+    <label for="a">Significance level (α)</label>
+    <input id="a" type="number" step="any" value="0.05">
+    <p class="out" id="out" aria-live="polite"></p>
+    <div class="wizbtns"><button type="button" class="btn" id="reset">Reset</button></div>
+  </div>
+  <p class="small" style="margin-top:1rem">See the <a href="tables.html">stat tables</a> page to check this against a full reference table, or the <a href="calc-critical.html">critical value calculator</a> for the reverse direction.</p>
+</main>
+<footer id="site-footer"></footer>
+<script src="app.js"></script>
+<script>
+App.renderHeader("calculators.html");
+App.renderFooter();
+var $=App.$,p2=App.p2;
+function v(id){return parseFloat($(id).value)}
+function calc(){
+ var x=v("s"),df=v("f"),a=v("a"),d=$("d").value,tl=+$("t2").value,o,p,ps;
+ if(isNaN(x)||isNaN(a)||(d==="t"&&!(df>0))){$("out").textContent="Enter a test statistic, \u03b1"+(d==="t"?" and degrees of freedom":"")+".";return}
+ p=p2(d,x,df);if(tl===1)p/=2;ps=p<1e-4?"p < .0001":"p = "+p.toFixed(4);
+ o=ps+(tl===1?" (one-tailed; assumes the effect is in the direction you predicted)":"")+". "+(p<a?"This is below \u03b1 = "+a+", so reject the null hypothesis.":"This is not below \u03b1 = "+a+", so you do not reject the null hypothesis.");
+ $("out").textContent=o;
+}
+document.querySelector(".card").addEventListener("input",calc);
+document.querySelector(".card").addEventListener("change",calc);
+$("reset").addEventListener("click",function(){$("d").value="t";$("s").value="2.10";$("f").value="30";$("t2").value="2";$("a").value="0.05";calc()});
+calc();
+</script>
+</body>
+</html>
