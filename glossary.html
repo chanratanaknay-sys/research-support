@@ -11,12 +11,13 @@
 <div id="site-header"></div>
 <main class="wrap page">
   <h1>Glossary</h1>
-  <p class="lead">Nearly 70 academic and professional terms across six categories. Search, filter by category, or jump straight to a letter.</p>
+  <p class="lead">Academic and professional terms across six categories, loaded from one master <code>glossary.json</code> file. Search, filter by category, or jump straight to a letter.</p>
   <div class="search" style="max-width:28rem;margin-bottom:1rem">
-    <input id="q" type="search" placeholder="Search terms and definitions" aria-label="Search glossary" autocomplete="off">
+    <input id="q" type="search" placeholder="Search terms and definitions" aria-label="Search glossary" autocomplete="off" disabled>
   </div>
   <div class="chips" id="cats" role="group" aria-label="Filter by category"></div>
   <div class="azindex" id="az" aria-label="Jump to letter"></div>
+  <p class="small" id="status">Loading glossary\u2026</p>
   <div id="list"></div>
   <p class="empty" id="none" hidden>No terms match that search. Try a shorter word or choose "All categories".</p>
 </main>
@@ -25,50 +26,54 @@
 <script>
 App.renderHeader("glossary.html");
 App.renderFooter();
-var $=App.$,GLOSSARY=App.GLOSSARY,GLCATS=App.GLCATS;
+var $=App.$;
+var GLOSSARY=[];
 var cat="all",q=(App.qp("q")||"").toLowerCase();
 $("q").value=App.qp("q")||"";
-var CATS=Object.assign({all:"All categories"},GLCATS);
+var CATS=["All categories"].concat(App.GLCATS);
 
 function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,"-")}
 function chips(){
-  $("cats").innerHTML=Object.keys(CATS).map(function(k){
-    return '<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+(k===cat)+'">'+CATS[k]+'</button>'}).join("");
-}
-function matches(g){
-  if(cat!=="all"&&g[1]!==cat)return false;
-  if(!q)return true;
-  return (g[0]+" "+g[2]+" "+g[3]+" "+g[4]+" "+g[5]).toLowerCase().indexOf(q)>-1;
-}
-function entryHTML(g,i){
-  var id="gl-"+i;
-  return '<div class="glentry" id="term-'+slug(g[0])+'">'+
-    '<span class="cat" style="--c:var(--'+shelfColorFor(g[1])+')">'+GLCATS[g[1]]+'</span>'+
-    '<h4>'+g[0]+'</h4><p class="def">'+g[2]+'</p>'+
-    '<div class="kp"><button type="button" class="kp-btn" aria-expanded="false" aria-controls="'+id+'">Show more</button>'+
-    '<div class="kp-panel" id="'+id+'" data-open="false"><div>'+
-      '<p><b>In more detail:</b> '+g[3]+'</p>'+
-      '<p><b>Example:</b> '+g[4]+'</p>'+
-      '<p><b>Used in practice:</b> '+g[5]+'</p>'+
-      (g[6]&&g[6].length?'<div class="related">'+g[6].map(function(rt){return '<button type="button" data-term="'+rt.replace(/"/g,"&quot;")+'">'+rt+'</button>'}).join("")+'</div>':"")+
-    '</div></div></div></div>';
+  $("cats").innerHTML=CATS.map(function(c){
+    var k=c==="All categories"?"all":c;
+    return '<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+(k===cat)+'">'+c+'</button>'}).join("");
 }
 function shelfColorFor(c){
-  return {academic:"mixed",education:"edu",development:"write",economy:"quant",research:"qual",statistics:"quant"}[c]||"accent";
+  return {academic:"mixed",education:"edu",development:"write",economy:"quant",research:"qual",statistics:"quant"}[(c||"").toLowerCase()]||"accent";
+}
+function matches(g){
+  if(cat!=="all"&&g.category!==cat)return false;
+  if(!q)return true;
+  return (g.term+" "+g.definition+" "+g.description+" "+g.example+" "+(g.application||"")).toLowerCase().indexOf(q)>-1;
+}
+function entryHTML(g){
+  var extra="";
+  if(g.application)extra+='<p><b>Used in practice:</b> '+g.application+'</p>';
+  if(g.related&&g.related.length)extra+='<div class="related">'+g.related.map(function(rt){return '<button type="button" data-term="'+rt.replace(/"/g,"&quot;")+'">'+rt+'</button>'}).join("")+'</div>';
+  var id="gl-"+slug(g.term);
+  return '<div class="glentry" id="term-'+slug(g.term)+'">'+
+    '<span class="cat" style="--c:var(--'+shelfColorFor(g.category)+')">'+g.category+'</span>'+
+    '<h4>'+g.term+'</h4><p class="def">'+g.definition+'</p>'+
+    '<div class="kp"><button type="button" class="kp-btn" aria-expanded="false" aria-controls="'+id+'">Show more</button>'+
+    '<div class="kp-panel" id="'+id+'" data-open="false"><div>'+
+      '<p><b>In more detail:</b> '+g.description+'</p>'+
+      '<p><b>Example:</b> '+g.example+'</p>'+
+      extra+
+    '</div></div></div></div>';
 }
 function render(){
-  var filtered=GLOSSARY.map(function(g,i){return [g,i]}).filter(function(p){return matches(p[0])});
-  filtered.sort(function(a,b){return a[0][0].localeCompare(b[0][0])});
+  var filtered=GLOSSARY.filter(matches);
+  filtered.sort(function(a,b){return a.term.localeCompare(b.term)});
   $("none").hidden=filtered.length>0;
   var letters=[],groups={};
-  filtered.forEach(function(p){
-    var L=p[0][0][0].toUpperCase();
+  filtered.forEach(function(g){
+    var L=g.term[0].toUpperCase();
     if(!groups[L]){groups[L]=[];letters.push(L)}
-    groups[L].push(p);
+    groups[L].push(g);
   });
   $("az").innerHTML=letters.map(function(L){return '<a href="#az-'+L+'">'+L+'</a>'}).join("");
   $("list").innerHTML=letters.map(function(L){
-    return '<div class="glgroup" id="az-'+L+'"><h3>'+L+'</h3>'+groups[L].map(function(p){return entryHTML(p[0],p[1])}).join("")+'</div>';
+    return '<div class="glgroup" id="az-'+L+'"><h3>'+L+'</h3>'+groups[L].map(entryHTML).join("")+'</div>';
   }).join("");
 }
 $("cats").addEventListener("click",function(e){
@@ -80,12 +85,20 @@ $("list").addEventListener("click",function(e){
   if(rt){
     q="";cat="all";$("q").value="";chips();render();
     var target=$("term-"+slug(rt.getAttribute("data-term")));
-    if(target)target.scrollIntoView({behavior:"smooth",block:"center"});
-    return;
+    if(target&&typeof target.scrollIntoView==="function")target.scrollIntoView({behavior:"smooth",block:"center"});
   }
 });
 App.wireKp($("list"));
-chips();render();
+chips();
+
+App.loadGlossary().then(function(data){
+  GLOSSARY=data;
+  $("status").hidden=true;
+  $("q").disabled=false;
+  render();
+}).catch(function(err){
+  $("status").textContent="The glossary could not be loaded (glossary.json). If you are viewing this file directly from disk, try it through a local server or the live GitHub Pages site instead.";
+});
 </script>
 </body>
 </html>

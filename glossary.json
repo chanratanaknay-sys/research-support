@@ -1,0 +1,2174 @@
+[
+  {
+    "term": "Abductive Reasoning",
+    "category": "Research",
+    "definition": "A reasoning approach that develops the most plausible explanation for an observed situation or finding.",
+    "description": "Abductive reasoning begins with observations and develops possible explanations that researchers investigate further. It is commonly used in exploratory and qualitative research.",
+    "example": "A researcher observes low teacher participation in digital training and explores whether workload, connectivity, or motivation provides the most plausible explanation.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Abstract",
+    "category": "Academic",
+    "definition": "A brief summary of a research paper or academic study.",
+    "description": "An abstract provides an overview of a study's research problem, objectives, methodology, main findings, and conclusions.",
+    "example": "A student writes a 250-word abstract summarising a study on digital literacy among primary school teachers.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Academic Integrity",
+    "category": "Academic",
+    "definition": "The commitment to honesty, fairness, and ethical conduct in academic work.",
+    "description": "Academic integrity requires students and researchers to acknowledge sources, avoid plagiarism, report findings honestly, and follow ethical research practices.",
+    "example": "A student properly cites journal articles used in an assignment instead of presenting their ideas as original work.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Academic Literature",
+    "category": "Academic",
+    "definition": "Published scholarly materials that contribute to knowledge about a particular subject.",
+    "description": "Academic literature includes journal articles, books, conference papers, dissertations, and research reports used to understand existing knowledge and identify research gaps.",
+    "example": "A researcher reviews academic literature on educational inequality before developing a research proposal.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Academic writing",
+    "category": "Academic",
+    "definition": "Formal, structured writing that presents evidence and argument according to the conventions of a discipline.",
+    "description": "It values precision, cautious claims, consistent referencing and a clear line of argument over a persuasive or conversational tone.",
+    "example": "Writing “the data suggest a positive association” rather than “the data prove this works.”",
+    "application": "Used in theses, journal articles, reports and conference papers to make findings credible to other researchers.",
+    "related": [
+      "Literature review",
+      "Critical thinking"
+    ]
+  },
+  {
+    "term": "Achievement Gap",
+    "category": "Education",
+    "definition": "A difference in academic performance or educational attainment between groups of learners.",
+    "description": "Achievement gaps may occur across socioeconomic backgrounds, geographical locations, gender, disability status, or other characteristics. They are used to examine educational inequality.",
+    "example": "A study finds that students in urban schools achieve higher average mathematics scores than students in remote schools.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Action Research",
+    "category": "Research",
+    "definition": "A research approach that investigates a problem while implementing actions to improve a situation.",
+    "description": "Action research involves cycles of planning, acting, observing, and reflecting. It is commonly used by teachers and practitioners to improve their professional practices.",
+    "example": "A teacher introduces group-based learning, observes student participation, and adjusts teaching methods based on the results.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Administrative Data",
+    "category": "Research",
+    "definition": "Information collected by organisations during their routine administrative operations.",
+    "description": "Administrative data may include enrolment records, attendance registers, financial reports, personnel information, and service delivery records. Researchers can use these existing records for analysis.",
+    "example": "A researcher uses Ministry of Education school enrolment records to examine changes in primary school participation.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Adoption",
+    "category": "Development",
+    "definition": "The process of accepting and beginning to use a new practice, technology, or intervention.",
+    "description": "In development programmes, adoption refers to the extent to which individuals or organisations incorporate introduced solutions into their regular activities.",
+    "example": "Schools adopt a digital attendance system after receiving training and technical support.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Aggregate Demand",
+    "category": "Economy",
+    "definition": "The total demand for goods and services within an economy at a given price level and period.",
+    "description": "Aggregate demand represents the combined spending of households, businesses, government, and foreign buyers on domestically produced goods and services.",
+    "example": "Increased government spending on infrastructure contributes to higher aggregate demand.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Aggregate Supply",
+    "category": "Economy",
+    "definition": "The total quantity of goods and services that producers are willing and able to supply within an economy.",
+    "description": "Aggregate supply reflects the economy's overall production capacity and is influenced by labour, capital, technology, productivity, and production costs.",
+    "example": "Improvements in agricultural technology increase the productive capacity of an economy and contribute to aggregate supply.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Algorithmic Bias",
+    "category": "Research",
+    "definition": "Systematic unfairness in the outcomes produced by an algorithm or automated system.",
+    "description": "Algorithmic bias can result from unrepresentative training data, inappropriate assumptions, or flawed model design, potentially disadvantaging particular population groups.",
+    "example": "An automated student selection system unfairly disadvantages rural applicants because its training data predominantly represents urban students.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Alternative Hypothesis",
+    "category": "Statistics",
+    "definition": "A statement suggesting that a relationship or difference exists between variables.",
+    "description": "The alternative hypothesis, commonly represented as H1 or Ha, proposes that an observed effect is statistically different from what would be expected under the null hypothesis.",
+    "example": "Researchers propose that teachers who receive digital training have higher digital literacy scores than teachers who do not.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Analysis of Variance (ANOVA)",
+    "category": "Statistics",
+    "definition": "A statistical technique used to compare the means of three or more groups.",
+    "description": "ANOVA determines whether there are statistically significant differences between group means by examining variation within and between groups.",
+    "example": "A researcher compares the average examination scores of students from three different schools.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Andragogy",
+    "category": "Education",
+    "definition": "The method and practice of teaching adults, built on the idea that adult learners bring experience and self-direction.",
+    "description": "It assumes adults learn best when content is relevant to their goals and connected to what they already know.",
+    "example": "Designing a professional training course around real workplace problems rather than abstract theory.",
+    "application": "Informs the design of vocational training, university courses and professional development programmes.",
+    "related": [
+      "Pedagogy",
+      "Learning outcomes"
+    ]
+  },
+  {
+    "term": "ANOVA",
+    "category": "Statistics",
+    "definition": "Analysis of variance; a statistical test that compares means across three or more groups at once.",
+    "description": "It avoids the inflated false-positive risk of running many separate t-tests on the same data.",
+    "example": "Comparing average scores across four different teaching methods in one test.",
+    "application": "Followed by post hoc tests, such as Tukey's test, to identify exactly which group means differ.",
+    "related": [
+      "T-test",
+      "Variance"
+    ]
+  },
+  {
+    "term": "Applied Research",
+    "category": "Research",
+    "definition": "Research conducted to address a specific practical problem.",
+    "description": "Applied research uses systematic investigation to develop evidence and solutions that can inform real-world decisions, programmes, and policies.",
+    "example": "A study investigates why rural schools experience difficulties implementing digital learning.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Attrition",
+    "category": "Research",
+    "definition": "The loss of participants from a research study before its completion.",
+    "description": "Attrition occurs when participants withdraw, become unreachable, or stop responding during a study. High attrition can affect the representativeness and reliability of findings.",
+    "example": "Twenty participants discontinue a two-year education study, reducing the number of individuals available for the final assessment.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Audit Trail",
+    "category": "Research",
+    "definition": "A documented record of decisions, procedures, and changes made throughout a research process.",
+    "description": "An audit trail supports transparency and accountability by recording how data were collected, processed, analysed, and interpreted.",
+    "example": "A qualitative researcher maintains records of interview coding decisions and revisions to the analytical framework.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Average Treatment Effect",
+    "category": "Statistics",
+    "definition": "The average difference in outcomes between receiving an intervention and not receiving it across a target population.",
+    "description": "The average treatment effect estimates the causal impact of an intervention by comparing potential outcomes under treatment and non-treatment conditions.",
+    "example": "An evaluation estimates the average improvement in student test scores attributable to participation in a literacy programme.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Baseline Study",
+    "category": "Development",
+    "definition": "An assessment conducted before a programme or intervention begins to establish initial conditions.",
+    "description": "Baseline studies collect information about the situation before implementation. Their findings provide reference points for measuring subsequent changes and programme performance.",
+    "example": "An education NGO measures students' reading abilities before introducing a literacy improvement programme.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Behavioural Economics",
+    "category": "Economy",
+    "definition": "A field of economics that examines how psychological and social factors influence economic decisions.",
+    "description": "Behavioural economics explores how emotions, habits, cognitive limitations, and social influences affect decisions that may differ from traditional assumptions of rational economic behaviour.",
+    "example": "A study examines why households continue using expensive financial services even when cheaper alternatives are available.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Benchmarking",
+    "category": "Development",
+    "definition": "The process of comparing performance against established standards or recognised best practices.",
+    "description": "Benchmarking helps organisations identify performance gaps and opportunities for improvement by comparing their results, processes, or services with reference standards.",
+    "example": "A school compares its student attendance rate with national education benchmarks.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Bias",
+    "category": "Research",
+    "definition": "A systematic error that influences research findings or interpretations.",
+    "description": "Bias can occur during research design, participant selection, data collection, analysis, or reporting, potentially producing misleading conclusions.",
+    "example": "A survey distributed only to students with internet access may overrepresent students from wealthier households.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Bibliography",
+    "category": "Academic",
+    "definition": "A list of sources consulted or referenced when preparing an academic work.",
+    "description": "A bibliography documents books, articles, reports, and other materials used during research. Its formatting depends on the required referencing style.",
+    "example": "A student includes a bibliography containing academic books and journal articles at the end of a research paper.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Big Data",
+    "category": "Research",
+    "definition": "Extremely large or complex datasets that require specialised methods and technologies for processing and analysis.",
+    "description": "Big data is commonly characterised by high volume, velocity, and variety. It can provide insights into large-scale patterns and behaviours.",
+    "example": "Researchers analyse millions of online learning platform interactions to understand student engagement patterns.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Binary Variable",
+    "category": "Statistics",
+    "definition": "A variable that has only two possible values or categories.",
+    "description": "Binary variables are commonly used in statistical analysis to represent outcomes or characteristics with two distinct categories, often coded as zero and one.",
+    "example": "A teacher training variable is coded as 1 for attended training and 0 for did not attend training.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Blended Learning",
+    "category": "Education",
+    "definition": "An educational approach combining face-to-face instruction with online or digital learning activities.",
+    "description": "Blended learning integrates classroom teaching and technology-based learning to provide flexible learning experiences and additional opportunities for student engagement.",
+    "example": "Students attend classroom lessons and complete supplementary exercises through an online learning platform.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Budget Allocation",
+    "category": "Economy",
+    "definition": "The distribution of available financial resources among different activities or priorities.",
+    "description": "Budget allocation determines how limited public or organisational funds are assigned to programmes, sectors, departments, and services.",
+    "example": "A government allocates a larger share of its annual budget to primary education and rural healthcare.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Budget Deficit",
+    "category": "Economy",
+    "definition": "A situation in which government expenditure exceeds government revenue during a specific period.",
+    "description": "A budget deficit occurs when public spending is greater than the funds collected through taxation and other revenue sources. Governments may finance deficits through borrowing.",
+    "example": "A government experiences a budget deficit when its annual spending on public services exceeds its collected revenue.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Budget Surplus",
+    "category": "Economy",
+    "definition": "A situation in which government revenue exceeds government expenditure during a specific period.",
+    "description": "A budget surplus indicates that the government has collected more revenue than it has spent, potentially allowing it to reduce debt or build financial reserves.",
+    "example": "A government records a budget surplus when annual tax revenue exceeds total public expenditure.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Business Cycle",
+    "category": "Economy",
+    "definition": "The recurring fluctuations in economic activity over time.",
+    "description": "Business cycles involve periods of expansion and contraction in economic activity, commonly reflected in changes in production, employment, income, and investment.",
+    "example": "A country experiences an economic downturn when declining production and investment reduce employment opportunities.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Business Incubation",
+    "category": "Economy",
+    "definition": "A process of supporting new businesses through resources, guidance, and professional development.",
+    "description": "Business incubation helps early-stage enterprises develop sustainable operations through mentorship, networking, workspace, training, and access to finance.",
+    "example": "An entrepreneurship centre provides young business owners with mentoring and financial management training.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Buy-in",
+    "category": "Development",
+    "definition": "The acceptance, support, or commitment of individuals or organisations towards a proposed initiative.",
+    "description": "Buy-in is important for successful programme implementation because stakeholders are more likely to participate and contribute when they understand and support an intervention.",
+    "example": "A school improvement programme seeks buy-in from teachers and principals before introducing new teaching practices.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Capital Expenditure",
+    "category": "Economy",
+    "definition": "Spending on acquiring, constructing, or improving long-term assets.",
+    "description": "Capital expenditure involves investments in assets that provide benefits over multiple years, such as buildings, infrastructure, equipment, and machinery.",
+    "example": "A government allocates capital expenditure to construct new primary school buildings.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Case Study",
+    "category": "Research",
+    "definition": "An in-depth investigation of a particular individual, group, organisation, or situation.",
+    "description": "Case studies examine real-world contexts using multiple sources of evidence, such as interviews, observations, documents, and surveys.",
+    "example": "A researcher examines how one rural school successfully integrates technology into classroom teaching.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Causality",
+    "category": "Statistics",
+    "definition": "A cause-and-effect relationship in which a change in one variable produces a change in another.",
+    "description": "Causality concerns whether an observed relationship reflects an actual causal effect rather than coincidence or the influence of other variables.",
+    "example": "A study investigates whether additional teacher training causes improvements in classroom teaching quality.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Census",
+    "category": "Statistics",
+    "definition": "The systematic collection of information from every member of a defined population.",
+    "description": "Unlike sample surveys, a census attempts to collect data from the entire target population, providing comprehensive population-level information.",
+    "example": "A national population census collects demographic information from households across the country.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Chi-Square Test",
+    "category": "Statistics",
+    "definition": "A statistical test used to examine associations between categorical variables.",
+    "description": "The chi-square test compares observed frequencies with expected frequencies to determine whether two categorical variables are statistically associated.",
+    "example": "A researcher examines whether participation in teacher training is associated with gender.",
+    "application": "Common when both variables of interest are categories rather than numeric scores.",
+    "related": [
+      "Statistical significance",
+      "Research design"
+    ]
+  },
+  {
+    "term": "Citation",
+    "category": "Academic",
+    "definition": "A reference within academic writing that acknowledges the source of information or ideas.",
+    "description": "Citations allow readers to identify the original sources of evidence, arguments, and concepts used in academic work.",
+    "example": "A student cites a journal article using the APA author-date format when discussing educational theories.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Classroom Observation",
+    "category": "Education",
+    "definition": "The systematic examination of teaching and learning activities within a classroom.",
+    "description": "Classroom observation helps assess instructional practices, student engagement, classroom management, and the use of teaching materials.",
+    "example": "An education officer observes a mathematics lesson to assess how effectively the teacher encourages student participation.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Cluster Sampling",
+    "category": "Statistics",
+    "definition": "A sampling method in which a population is divided into groups and selected groups are studied.",
+    "description": "Cluster sampling is useful when a population is geographically dispersed. Researchers select clusters, such as schools or villages, rather than selecting individuals directly across the entire population.",
+    "example": "A researcher randomly selects 20 schools and surveys teachers within those schools.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Coding Framework",
+    "category": "Research",
+    "definition": "An organised structure of categories and codes used to classify and analyse qualitative data.",
+    "description": "A coding framework provides consistent definitions and rules for identifying themes, concepts, and patterns in qualitative information.",
+    "example": "A researcher develops codes for technology access, teacher confidence, training, and institutional support when analysing interviews.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Cohort Study",
+    "category": "Research",
+    "definition": "An observational research design that follows a defined group of individuals over time.",
+    "description": "Cohort studies examine how exposures, experiences, or characteristics are associated with subsequent outcomes among a group sharing a particular characteristic or experience.",
+    "example": "Researchers follow students who entered primary school in the same year to examine their educational progression.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Comparative Advantage",
+    "category": "Economy",
+    "definition": "The ability of an individual, organisation, or country to produce something at a lower opportunity cost than another.",
+    "description": "Comparative advantage explains how specialisation and trade can benefit economic actors even when one actor is more productive in producing all goods.",
+    "example": "A country specialises in agricultural products because producing them involves a lower opportunity cost than manufacturing certain industrial goods.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Competency-Based Education",
+    "category": "Education",
+    "definition": "An educational approach that focuses on students demonstrating specific knowledge and skills.",
+    "description": "Competency-based education measures learning through demonstrated mastery of clearly defined competencies rather than relying exclusively on time spent in a classroom.",
+    "example": "Students progress to an advanced mathematics module after demonstrating mastery of the required foundational skills.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Conceptual Framework",
+    "category": "Research",
+    "definition": "A structured representation of the concepts and relationships guiding a research study.",
+    "description": "A conceptual framework identifies important variables, theories, and expected relationships to explain how a research problem will be investigated.",
+    "example": "A study develops a framework connecting teacher training, technology access, digital literacy, and classroom integration.",
+    "application": "Presented early in a proposal or thesis to show the reader how the study's pieces fit together.",
+    "related": [
+      "Theoretical framework",
+      "Research design"
+    ]
+  },
+  {
+    "term": "Confidence Interval",
+    "category": "Statistics",
+    "definition": "A range of values estimated to contain an unknown population parameter at a specified confidence level.",
+    "description": "Confidence intervals communicate the uncertainty and precision of statistical estimates. A 95% confidence interval reflects a method that would capture the true parameter in 95% of repeated samples.",
+    "example": "A survey estimates that 60% of teachers use digital tools, with a 95% confidence interval ranging from 55% to 65%.",
+    "application": "Preferred alongside or instead of a bare p-value because it conveys both the estimate and its precision.",
+    "related": [
+      "Standard error",
+      "P-value"
+    ]
+  },
+  {
+    "term": "Content Analysis",
+    "category": "Research",
+    "definition": "A research method used to systematically examine and interpret the content of documents, communication, or media.",
+    "description": "Content analysis identifies patterns, themes, concepts, and frequencies within textual, visual, or recorded materials. It can be qualitative or quantitative.",
+    "example": "A researcher analyses national education policy documents to identify how frequently digital literacy is addressed.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Contingency Table",
+    "category": "Statistics",
+    "definition": "A table that displays the frequency distribution of two or more categorical variables.",
+    "description": "Contingency tables organise observations into categories and help researchers examine patterns and potential associations between variables.",
+    "example": "A researcher creates a table comparing teacher training participation by gender.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Correlation",
+    "category": "Statistics",
+    "definition": "A statistical measure of the strength and direction of a linear relationship between two variables.",
+    "description": "It ranges from -1 (perfect negative) to +1 (perfect positive), with 0 meaning no linear relationship.",
+    "example": "A correlation of 0.65 between study hours and exam scores shows a moderate positive relationship.",
+    "application": "Reported before regression analysis and always discussed with the caution that correlation does not prove causation.",
+    "related": [
+      "Regression",
+      "Confounding variable"
+    ]
+  },
+  {
+    "term": "Cost-Benefit Analysis",
+    "category": "Economy",
+    "definition": "A method of comparing the expected costs and benefits of a project or policy.",
+    "description": "Cost-benefit analysis evaluates whether the anticipated benefits of an intervention justify its financial and non-financial costs.",
+    "example": "A government compares the cost of providing school tablets with the expected improvements in educational access and learning.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Counterfactual",
+    "category": "Development",
+    "definition": "An estimate of what would have happened to an individual or group in the absence of an intervention.",
+    "description": "Counterfactual reasoning is central to causal impact evaluation because it provides a comparison against which the observed results of an intervention can be assessed.",
+    "example": "An evaluation estimates how students would have performed if their schools had not received additional literacy support.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Critical thinking",
+    "category": "Academic",
+    "definition": "Evaluating evidence, arguments and assumptions carefully before accepting a claim.",
+    "description": "It means asking what evidence supports a statement, who produced it, and what alternative explanations exist.",
+    "example": "Questioning whether a correlation in a news article actually shows that one thing caused another.",
+    "application": "Underlies every stage of research, from judging sources for a literature review to interpreting your own results cautiously.",
+    "related": [
+      "Academic writing",
+      "Epistemology"
+    ]
+  },
+  {
+    "term": "Cross-Sectional Study",
+    "category": "Research",
+    "definition": "A research design that collects information from a population or sample at a single point in time.",
+    "description": "Cross-sectional studies provide a snapshot of characteristics, conditions, or relationships within a population without requiring repeated observations over time.",
+    "example": "A researcher surveys primary school teachers in one province during a single academic year to assess their digital literacy.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Curriculum",
+    "category": "Education",
+    "definition": "The planned content, structure and sequence of what is taught in an education programme.",
+    "description": "It includes the subjects covered, their order, and the intended depth of each topic.",
+    "example": "A national primary curriculum that specifies which mathematics topics are taught in each grade.",
+    "application": "Studied to understand how what is taught shapes learning outcomes and equity between schools.",
+    "related": [
+      "Learning outcomes",
+      "Educational equity"
+    ]
+  },
+  {
+    "term": "Curriculum Alignment",
+    "category": "Education",
+    "definition": "The consistency between learning objectives, teaching activities, and assessment methods.",
+    "description": "Curriculum alignment ensures that instructional content and assessment practices support the competencies and learning outcomes expected of students.",
+    "example": "A mathematics curriculum aligns lesson activities and examinations with the required national learning standards.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Data Cleaning",
+    "category": "Research",
+    "definition": "The process of identifying and correcting errors, inconsistencies, and missing information in a dataset.",
+    "description": "Data cleaning improves data quality before analysis by addressing duplicate records, invalid values, inconsistent formats, and other problems.",
+    "example": "A researcher checks a teacher survey dataset for duplicate responses and incorrect age entries before analysing it in SPSS.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Data Collection",
+    "category": "Research",
+    "definition": "The systematic process of gathering information for research purposes.",
+    "description": "Data collection involves using appropriate methods and instruments to obtain information from participants, observations, records, or other sources.",
+    "example": "A research team collects information from teachers using structured questionnaires and semi-structured interviews.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Data Interpretation",
+    "category": "Research",
+    "definition": "The process of explaining the meaning and implications of analysed data.",
+    "description": "Data interpretation connects statistical results or qualitative findings with research questions, existing literature, and the broader study context.",
+    "example": "A researcher explains why teachers in remote schools report lower access to digital learning resources.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Decentralisation",
+    "category": "Development",
+    "definition": "Transferring authority, resources or responsibility from a central government to regional or local levels.",
+    "description": "It can be political, administrative or fiscal, depending on what is transferred.",
+    "example": "Giving district education offices their own budget instead of all decisions being made centrally.",
+    "application": "Studied for its effects on service delivery, accountability and local institutional capacity.",
+    "related": [
+      "Governance",
+      "Institutional capacity"
+    ]
+  },
+  {
+    "term": "Deductive Reasoning",
+    "category": "Research",
+    "definition": "A reasoning approach that develops specific conclusions from general principles or established theories.",
+    "description": "Deductive reasoning begins with an existing theory or proposition and examines whether observations support its predictions. It is commonly associated with hypothesis testing.",
+    "example": "A researcher uses an established technology acceptance theory to develop hypotheses about teachers' use of digital learning tools.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Dependent Variable",
+    "category": "Statistics",
+    "definition": "A variable representing the outcome being measured or explained in a study.",
+    "description": "The dependent variable is examined to understand how it may change in relation to independent variables or other explanatory factors.",
+    "example": "In a study of teacher training and digital literacy, the digital literacy score is the dependent variable.",
+    "application": "Chosen based on the research question and measured consistently across all participants.",
+    "related": [
+      "Independent variable",
+      "Validity"
+    ]
+  },
+  {
+    "term": "Descriptive Statistics",
+    "category": "Statistics",
+    "definition": "Statistical methods used to summarise and describe the main characteristics of a dataset.",
+    "description": "Descriptive statistics include measures such as frequency, percentage, mean, median, mode, and standard deviation.",
+    "example": "A researcher calculates the average age and gender distribution of surveyed teachers.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Development effectiveness",
+    "category": "Development",
+    "definition": "Whether development aid and programmes actually achieve their intended results efficiently and sustainably.",
+    "description": "It is assessed using principles such as country ownership, results focus, and mutual accountability between donors and partners.",
+    "example": "Comparing two aid programmes to see which produced more lasting improvement per dollar spent.",
+    "application": "Central to programme evaluation reports written for donors and governments.",
+    "related": [
+      "Theory of change",
+      "Institutional capacity"
+    ]
+  },
+  {
+    "term": "Difference-in-Differences",
+    "category": "Statistics",
+    "definition": "A statistical method used to estimate an intervention's effect by comparing changes over time between treatment and comparison groups.",
+    "description": "Difference-in-differences examines the difference in outcome changes between groups before and after an intervention. Its causal interpretation commonly relies on the parallel trends assumption.",
+    "example": "An evaluator compares changes in student achievement between schools receiving a new programme and similar schools that did not receive it.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Digital Divide",
+    "category": "Development",
+    "definition": "The gap between individuals or communities in their access to and ability to use digital technologies.",
+    "description": "The digital divide includes differences in internet connectivity, device ownership, digital skills, affordability, and opportunities to benefit from technology.",
+    "example": "Students in remote communities may have fewer opportunities to access online learning because of limited internet connectivity.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Digital literacy",
+    "category": "Education",
+    "definition": "The ability to find, evaluate, use and create information safely using digital technology.",
+    "description": "It covers more than technical skill; it includes judging the reliability of online information.",
+    "example": "Teaching students to check whether a website is a credible source before citing it.",
+    "application": "Increasingly included as a learning outcome in both school curricula and development programmes.",
+    "related": [
+      "Learning outcomes",
+      "Curriculum"
+    ]
+  },
+  {
+    "term": "Discourse Analysis",
+    "category": "Research",
+    "definition": "A qualitative approach that examines how language and communication construct meaning within social contexts.",
+    "description": "Discourse analysis investigates how language reflects and shapes power, identity, relationships, institutions, and social practices.",
+    "example": "A researcher examines how government policy documents describe the responsibilities of teachers in digital education.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Dissertation",
+    "category": "Academic",
+    "definition": "An extended academic research document submitted as part of a university degree.",
+    "description": "A dissertation presents an independent investigation of a research problem, including its background, literature review, methodology, findings, and conclusions.",
+    "example": "A postgraduate student submits a dissertation examining barriers to digital literacy among primary school teachers.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Distribution",
+    "category": "Statistics",
+    "definition": "The pattern showing how values of a variable are spread across possible observations.",
+    "description": "A statistical distribution describes the frequency, concentration, spread, and shape of data values. It may be presented using tables, graphs, or mathematical functions.",
+    "example": "A researcher examines the distribution of teachers' ages to determine whether most respondents belong to younger or older age groups.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Document Analysis",
+    "category": "Research",
+    "definition": "A systematic method of reviewing and interpreting documents as sources of research evidence.",
+    "description": "Document analysis examines written or recorded materials, such as policies, reports, meeting minutes, and institutional records, to identify relevant information and patterns.",
+    "example": "A researcher reviews school development plans and meeting minutes to understand how school management committees operate.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Dropout Rate",
+    "category": "Education",
+    "definition": "The proportion of students who leave an educational programme or school before completing the relevant level or period.",
+    "description": "Dropout rates are used to monitor student retention and identify barriers that prevent learners from continuing their education.",
+    "example": "An education department calculates the percentage of students who leave primary school before completing the final grade.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Economic Growth",
+    "category": "Economy",
+    "definition": "An increase in the production of goods and services within an economy over time.",
+    "description": "Economic growth is commonly measured through changes in real gross domestic product and reflects an expansion in economic activity.",
+    "example": "A country experiences economic growth when its real GDP increases compared with the previous year.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Educational Equity",
+    "category": "Education",
+    "definition": "The principle of ensuring that all learners have fair opportunities to access quality education.",
+    "description": "Educational equity recognises that students have different circumstances and needs, requiring appropriate support to overcome barriers to learning.",
+    "example": "A government provides additional learning resources to schools in disadvantaged rural communities.",
+    "application": "A central concern in education policy research and development programme evaluation.",
+    "related": [
+      "Learning poverty",
+      "Curriculum"
+    ]
+  },
+  {
+    "term": "Effect Size",
+    "category": "Statistics",
+    "definition": "A quantitative measure of the magnitude of a difference, relationship, or intervention effect.",
+    "description": "Effect size indicates how large or meaningful an observed result is, beyond simply determining whether it is statistically significant.",
+    "example": "A researcher reports Cohen's d to describe the magnitude of the difference in examination scores between two groups of students.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Elasticity",
+    "category": "Economy",
+    "definition": "A measure of how responsive one economic variable is to a change in another variable.",
+    "description": "Elasticity is commonly used to examine how demand or supply responds to changes in prices, income, or other economic conditions.",
+    "example": "Economists examine how much household demand for electricity changes when electricity prices increase.",
+    "application": "Used by economists and policymakers to predict the effects of a price or tax change.",
+    "related": [
+      "Opportunity cost",
+      "Income inequality"
+    ]
+  },
+  {
+    "term": "Endogeneity",
+    "category": "Statistics",
+    "definition": "A situation in which an explanatory variable is correlated with the error term in a statistical model.",
+    "description": "Endogeneity can arise from omitted variables, measurement errors, or reverse causality, potentially producing biased estimates in regression analysis.",
+    "example": "A study examining the relationship between education and income may face endogeneity because individual ability influences both educational attainment and earnings.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Enrolment Rate",
+    "category": "Education",
+    "definition": "A measure of participation in education, expressed as the proportion of an eligible population enrolled in school.",
+    "description": "Enrolment rates are used to assess access to education. Gross and net enrolment rates differ in how they account for students' ages relative to the official age group for a particular level.",
+    "example": "An education department calculates the percentage of primary-school-age children enrolled in primary education.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Epistemology",
+    "category": "Research",
+    "definition": "The branch of philosophy concerned with the nature, sources, and limits of knowledge.",
+    "description": "Epistemology examines how knowledge is acquired, justified, and understood. It influences researchers' assumptions about what can be known and how evidence should be interpreted.",
+    "example": "A researcher discusses whether knowledge about classroom practices should be established through measurable observations, teachers' experiences, or both.",
+    "application": "Stated early in a methodology chapter to justify the choice of a quantitative, qualitative or mixed approach.",
+    "related": [
+      "Ontology",
+      "Paradigm"
+    ]
+  },
+  {
+    "term": "Error Margin",
+    "category": "Statistics",
+    "definition": "The amount by which a sample-based estimate may differ from the true population value within a specified level of confidence.",
+    "description": "The margin of error communicates sampling uncertainty and is influenced by sample size, variability, and the chosen confidence level.",
+    "example": "A national survey reports that support for an education policy is 60%, with a margin of error of plus or minus 3 percentage points.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Ethnography",
+    "category": "Research",
+    "definition": "A qualitative research approach that studies the behaviours, practices, and experiences of people within their social and cultural contexts.",
+    "description": "Ethnographic research commonly involves prolonged engagement, observation, and interaction with a community to understand its everyday experiences and social practices.",
+    "example": "A researcher spends several months observing classroom interactions to understand local teaching practices.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Evaluation",
+    "category": "Development",
+    "definition": "The systematic assessment of a programme, project, or intervention to determine its value and performance.",
+    "description": "Evaluation examines programme relevance, effectiveness, efficiency, impact, and sustainability to support learning and decision-making.",
+    "example": "An NGO evaluates whether its teacher training programme has improved teaching quality in participating schools.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Experimental Design",
+    "category": "Research",
+    "definition": "A research design in which researchers deliberately introduce an intervention or treatment and examine its effects.",
+    "description": "Experimental designs allow researchers to investigate causal relationships through controlled interventions, comparison groups, and, where appropriate, random assignment.",
+    "example": "A researcher randomly assigns schools to receive different teaching interventions and compares their students' learning outcomes.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "External Validity",
+    "category": "Research",
+    "definition": "The extent to which research findings can be applied to other populations, settings, or situations.",
+    "description": "External validity concerns the generalisability of findings beyond the specific sample and context in which a study was conducted.",
+    "example": "Researchers assess whether findings from rural schools in one province can also apply to schools in other provinces.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Factor Analysis",
+    "category": "Statistics",
+    "definition": "A statistical technique used to identify underlying dimensions that explain relationships among observed variables.",
+    "description": "Factor analysis reduces a large set of related variables into a smaller number of underlying factors, helping researchers understand complex measurement structures.",
+    "example": "A researcher examines whether questionnaire items about technology confidence, skills, and attitudes represent distinct dimensions of digital literacy.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Feasibility Study",
+    "category": "Research",
+    "definition": "An assessment of whether a proposed project, research study, or intervention can realistically be implemented.",
+    "description": "A feasibility study examines practical considerations such as available resources, technical requirements, costs, time, and potential challenges.",
+    "example": "A research team assesses whether it can conduct interviews in 30 remote schools within a three-month period.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Field Experiment",
+    "category": "Research",
+    "definition": "An experiment conducted in a real-world setting rather than a controlled laboratory environment.",
+    "description": "Field experiments test interventions under practical conditions, allowing researchers to examine their effects in the environments where people normally live, work, or study.",
+    "example": "Researchers introduce a new classroom teaching method in selected schools and compare learning outcomes with schools using existing methods.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Financial Inclusion",
+    "category": "Economy",
+    "definition": "The availability and accessibility of useful and affordable financial services for individuals and businesses.",
+    "description": "Financial inclusion involves access to services such as savings, payments, credit, insurance, and financial accounts, particularly for underserved populations.",
+    "example": "A rural banking programme provides households with access to affordable savings accounts and digital payment services.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Fiscal Policy",
+    "category": "Economy",
+    "definition": "Government decisions regarding taxation and public spending to influence economic activity.",
+    "description": "Fiscal policy is used to support economic stability, promote growth, redistribute resources, and finance public services.",
+    "example": "A government increases public spending on infrastructure and education to stimulate economic activity.",
+    "application": "Analysed in development economics alongside monetary policy to judge macroeconomic stability.",
+    "related": [
+      "Monetary policy",
+      "Public expenditure"
+    ]
+  },
+  {
+    "term": "Fixed Effects",
+    "category": "Statistics",
+    "definition": "A statistical modelling approach that accounts for characteristics that remain constant within a group or individual over time.",
+    "description": "Fixed-effects models control for unobserved, time-invariant differences across units, making them useful for analysing panel data.",
+    "example": "A researcher uses school fixed effects to account for persistent differences between schools when examining changes in student achievement.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Focus Group Discussion",
+    "category": "Research",
+    "definition": "A qualitative data collection method involving a guided discussion among a small group of participants.",
+    "description": "Focus group discussions use a facilitator to explore participants' experiences, opinions, and perceptions through group interaction.",
+    "example": "A researcher conducts a focus group discussion with eight teachers to understand their experiences using digital learning tools.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Formative Assessment",
+    "category": "Education",
+    "definition": "An ongoing assessment process used to monitor student learning and improve instruction.",
+    "description": "Formative assessment provides feedback during the learning process so teachers can identify difficulties, adjust teaching strategies, and support student progress.",
+    "example": "A teacher uses short quizzes and classroom questions to identify which mathematics concepts students need to practise further.",
+    "application": "Contrasted with summative assessment in education research on effective teaching practice.",
+    "related": [
+      "Summative assessment",
+      "Pedagogy"
+    ]
+  },
+  {
+    "term": "Frequency Distribution",
+    "category": "Statistics",
+    "definition": "A summary showing how often each value or category occurs within a dataset.",
+    "description": "Frequency distributions organise observations into values or groups and can be presented using frequency tables, bar charts, or histograms.",
+    "example": "A researcher prepares a frequency distribution showing how many teachers fall into each age group.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Gender Equality",
+    "category": "Development",
+    "definition": "The principle that people of all genders should have equal rights, opportunities, and access to resources.",
+    "description": "Gender equality addresses unequal treatment, participation, representation, and power relations across social, economic, educational, and political contexts.",
+    "example": "A school programme ensures that girls and boys have equal opportunities to participate in student leadership activities.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Generalisability",
+    "category": "Research",
+    "definition": "The extent to which a study's findings apply beyond the specific sample studied.",
+    "description": "It depends mainly on how representative the sample is of the wider population of interest.",
+    "example": "Findings from a random national survey generalise more confidently than findings from one volunteer classroom.",
+    "application": "Discussed in the limitations section of a thesis alongside sampling method and sample size.",
+    "related": [
+      "Sampling",
+      "Validity"
+    ]
+  },
+  {
+    "term": "Generalizability",
+    "category": "Research",
+    "definition": "The extent to which research findings can be applied to populations or settings beyond those directly studied.",
+    "description": "Generalizability depends on factors such as sampling procedures, research design, population characteristics, and similarities between the study context and other settings.",
+    "example": "A researcher considers whether findings from a sample of teachers in one province can be applied to teachers nationwide.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Gini Coefficient",
+    "category": "Economy",
+    "definition": "A statistical measure of income or wealth inequality within a population.",
+    "description": "The Gini coefficient ranges from zero, representing perfect equality, to one, representing maximum inequality in its standard formulation.",
+    "example": "Economists compare Gini coefficients across countries to examine differences in income distribution.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Governance",
+    "category": "Development",
+    "definition": "The systems, processes, and institutions through which decisions are made and authority is exercised.",
+    "description": "Governance includes accountability, transparency, participation, rule of law, institutional capacity, and mechanisms for managing public or organisational affairs.",
+    "example": "A school governance system defines how principals, teachers, parents, and community representatives participate in school decisions.",
+    "application": "Studied as both an outcome of development programmes and a condition for their success.",
+    "related": [
+      "Institutional capacity",
+      "Decentralisation"
+    ]
+  },
+  {
+    "term": "Gross Domestic Product (GDP)",
+    "category": "Economy",
+    "definition": "The total monetary value of final goods and services produced within a country during a specific period.",
+    "description": "GDP is a widely used indicator of economic activity and can be measured annually or quarterly. Real GDP adjusts for changes in prices.",
+    "example": "Economists examine Cambodia's annual GDP growth to assess changes in the country's economic performance.",
+    "application": "Used to compare economies, track growth and calculate related measures such as GDP per capita.",
+    "related": [
+      "Gross National Income (GNI)",
+      "Human development"
+    ]
+  },
+  {
+    "term": "Gross Enrolment Ratio",
+    "category": "Education",
+    "definition": "The total number of students enrolled at a particular education level, regardless of age, expressed as a percentage of the official school-age population for that level.",
+    "description": "The gross enrolment ratio measures overall participation in an education level and can exceed 100% when students outside the official age group are enrolled.",
+    "example": "A country calculates its primary gross enrolment ratio by comparing total primary enrolment with the population of official primary-school age.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Gross National Income (GNI)",
+    "category": "Economy",
+    "definition": "The total income earned by a country's residents and businesses, whether earned domestically or abroad.",
+    "description": "Unlike GDP, GNI includes income from citizens working overseas and excludes profits foreign firms send home.",
+    "example": "Remittances sent home by workers abroad count toward GNI but not GDP.",
+    "application": "Used by the World Bank to classify countries into income groups for development lending.",
+    "related": [
+      "Gross Domestic Product (GDP)",
+      "Human development"
+    ]
+  },
+  {
+    "term": "Grounded Theory",
+    "category": "Research",
+    "definition": "A qualitative research methodology that develops theoretical explanations directly from systematically collected data.",
+    "description": "Grounded theory uses iterative data collection, coding, comparison, and analysis to identify concepts and build a theory that is grounded in participants' experiences.",
+    "example": "A researcher interviews teachers and develops an explanatory theory of how they adapt to digital teaching requirements.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Heterogeneity",
+    "category": "Statistics",
+    "definition": "The presence of variation or differences among individuals, groups, observations, or study results.",
+    "description": "Heterogeneity can refer to differences in population characteristics, treatment effects, or research findings. Identifying it helps researchers understand whether effects vary across contexts or groups.",
+    "example": "An evaluation finds that a teacher training programme has stronger effects in schools with reliable internet access.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Human Capital",
+    "category": "Economy",
+    "definition": "The knowledge, skills, abilities, and health characteristics that contribute to an individual's productivity.",
+    "description": "Human capital develops through education, training, experience, and health investments, contributing to individual opportunities and broader economic development.",
+    "example": "Investing in teacher professional development strengthens human capital within the education sector.",
+    "application": "A central concept linking education and health research to economic growth outcomes.",
+    "related": [
+      "Labour productivity",
+      "Learning outcomes"
+    ]
+  },
+  {
+    "term": "Human development",
+    "category": "Development",
+    "definition": "Development understood as expanding people's freedoms and capabilities, not only raising income.",
+    "description": "Associated with the capability approach and measures such as the Human Development Index, which combines health, education and income.",
+    "example": "A country can raise its human development score by improving life expectancy and schooling even without fast economic growth.",
+    "application": "Used by agencies such as UNDP to compare and rank countries' overall wellbeing.",
+    "related": [
+      "Sustainable development",
+      "Social inclusion"
+    ]
+  },
+  {
+    "term": "Human Development Index",
+    "category": "Development",
+    "definition": "A composite measure of human development based on health, education, and standard of living.",
+    "description": "The Human Development Index combines life expectancy, educational attainment, and gross national income per capita to provide a broader perspective on development beyond economic output alone.",
+    "example": "Researchers compare the Human Development Index of different countries to examine differences in overall human development.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Hypothesis",
+    "category": "Research",
+    "definition": "A testable statement about an expected relationship between variables.",
+    "description": "It is usually paired with a null hypothesis, which states there is no relationship, for statistical testing.",
+    "example": "“Students who receive weekly feedback will score higher on a motivation scale than those who do not.”",
+    "application": "Required before running inferential statistical tests such as a t-test or ANOVA.",
+    "related": [
+      "Independent variable",
+      "Statistical significance"
+    ]
+  },
+  {
+    "term": "Hypothesis Testing",
+    "category": "Statistics",
+    "definition": "A statistical procedure used to evaluate evidence against a proposed assumption about a population.",
+    "description": "Hypothesis testing uses sample data and statistical tests to assess whether evidence is sufficiently strong to reject a null hypothesis at a specified significance level.",
+    "example": "A researcher tests whether average digital literacy scores differ significantly between teachers who received training and those who did not.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Impact Evaluation",
+    "category": "Development",
+    "definition": "An assessment that examines the causal effects of a programme or intervention on intended outcomes.",
+    "description": "Impact evaluation seeks to determine what changes can be attributed to an intervention by comparing observed outcomes with a credible estimate of what would have happened without it.",
+    "example": "An evaluation examines whether a school feeding programme improved student attendance compared with similar schools without the programme.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Implementation Fidelity",
+    "category": "Development",
+    "definition": "The extent to which a programme or intervention is delivered according to its original design.",
+    "description": "Implementation fidelity examines whether programme activities, content, frequency, and delivery methods are implemented as intended, helping explain variations in results.",
+    "example": "An evaluation checks whether all participating schools delivered the required number of teacher training sessions.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Incidence",
+    "category": "Statistics",
+    "definition": "The occurrence of new cases of a particular condition or event within a population during a specified period.",
+    "description": "Incidence measures the frequency of new events or cases and is commonly expressed as a proportion or rate relative to the population at risk.",
+    "example": "A public health study calculates the number of new disease cases reported in a district during one year.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Inclusive Education",
+    "category": "Education",
+    "definition": "An educational approach that ensures all learners can participate meaningfully in quality education regardless of their circumstances or abilities.",
+    "description": "Inclusive education seeks to identify and remove barriers to learning and participation, including those related to disability, language, gender, poverty, and geographical location.",
+    "example": "A school adapts its teaching materials and classroom environment to support students with different learning needs.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Income inequality",
+    "category": "Economy",
+    "definition": "The uneven distribution of income across individuals or households in an economy.",
+    "description": "It is commonly measured using the Gini coefficient, where 0 represents perfect equality and 1 represents perfect inequality.",
+    "example": "Two countries with the same average income can have very different levels of income inequality.",
+    "application": "Analysed alongside growth and poverty data to assess whether economic development is broadly shared.",
+    "related": [
+      "Human capital",
+      "Social inclusion"
+    ]
+  },
+  {
+    "term": "Independent Variable",
+    "category": "Statistics",
+    "definition": "A variable used to explain or predict changes in another variable.",
+    "description": "Independent variables are examined to understand their potential relationship with an outcome or dependent variable.",
+    "example": "In a study examining the relationship between teacher training and digital literacy, the number of training sessions may be an independent variable.",
+    "application": "Identified clearly in quantitative research design before data collection begins.",
+    "related": [
+      "Dependent variable",
+      "Hypothesis"
+    ]
+  },
+  {
+    "term": "Indicator",
+    "category": "Development",
+    "definition": "A measurable variable used to assess progress, performance, or change.",
+    "description": "Indicators translate programme objectives into measurable information and are commonly used in monitoring, evaluation, accountability, and learning systems.",
+    "example": "The percentage of teachers using digital learning tools is an indicator for a digital education programme.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Inequality",
+    "category": "Development",
+    "definition": "The unequal distribution of resources, opportunities, rights, or outcomes among individuals or groups.",
+    "description": "Inequality can occur across income, education, health, gender, geography, and other dimensions of social and economic life.",
+    "example": "Researchers examine inequalities in access to quality education between urban and rural communities.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Inferential Statistics",
+    "category": "Statistics",
+    "definition": "Statistical methods used to draw conclusions about a population based on sample data.",
+    "description": "Inferential statistics use probability and statistical testing to estimate population characteristics and examine relationships or differences beyond the observed sample.",
+    "example": "A researcher uses a sample of 200 teachers to estimate the digital literacy level of teachers across a province.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Inflation",
+    "category": "Economy",
+    "definition": "The rate at which the general price level for goods and services rises over time.",
+    "description": "It reduces the purchasing power of money, meaning the same income buys less over time.",
+    "example": "An inflation rate of 5% means prices are, on average, 5% higher than a year earlier.",
+    "application": "Central banks use inflation data to set monetary policy and interest rates.",
+    "related": [
+      "Monetary policy",
+      "Fiscal policy"
+    ]
+  },
+  {
+    "term": "Informed Consent",
+    "category": "Research",
+    "definition": "The voluntary agreement of a participant to take part in research after receiving relevant information.",
+    "description": "Informed consent requires researchers to explain the study's purpose, procedures, potential risks, benefits, confidentiality arrangements, and participants' rights.",
+    "example": "Before interviewing teachers, a researcher explains the study and obtains their voluntary consent.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Institutional Capacity",
+    "category": "Development",
+    "definition": "The ability of an organisation or institution to perform its functions and achieve its objectives effectively.",
+    "description": "Institutional capacity includes human resources, leadership, systems, financial resources, infrastructure, technical skills, and organisational processes.",
+    "example": "A provincial education office strengthens its institutional capacity by training staff in planning, budgeting, and data management.",
+    "application": "A common focus of development programmes aiming for sustainable, government-led results.",
+    "related": [
+      "Governance",
+      "Decentralisation"
+    ]
+  },
+  {
+    "term": "Institutional Framework",
+    "category": "Development",
+    "definition": "The formal structures, rules, organisations, and arrangements that guide how institutions operate.",
+    "description": "Institutional frameworks establish responsibilities, decision-making processes, coordination mechanisms, and accountability arrangements within a sector or organisation.",
+    "example": "A country's education institutional framework defines the responsibilities of the Ministry of Education, provincial departments, and schools.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Instrumental Variable",
+    "category": "Statistics",
+    "definition": "A variable used in statistical analysis to help estimate a causal relationship when an explanatory variable is endogenous.",
+    "description": "An instrumental variable must be associated with the endogenous explanatory variable and satisfy the relevant exclusion restriction, meaning it affects the outcome only through that explanatory variable.",
+    "example": "A researcher investigates the effect of education on income using a policy-related change in access to schooling as a potential instrument.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Intellectual Property",
+    "category": "Academic",
+    "definition": "Legal rights protecting creations of the mind, including inventions, written works, designs, and symbols.",
+    "description": "Intellectual property rights establish ownership and rules for using creative or innovative outputs, including research publications, software, teaching materials, and inventions.",
+    "example": "A university establishes ownership and licensing arrangements for educational software developed by its research team.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Internal Validity",
+    "category": "Research",
+    "definition": "The extent to which a study establishes that an observed effect is caused by the factor being investigated.",
+    "description": "Internal validity examines whether alternative explanations, confounding variables, or methodological weaknesses could account for the observed findings.",
+    "example": "A researcher checks whether improvements in student performance resulted from a teaching intervention rather than differences in students' prior abilities.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Key Informant Interview",
+    "category": "Research",
+    "definition": "An interview conducted with an individual who has specialised knowledge or experience relevant to a research topic.",
+    "description": "Key informant interviews gather detailed insights from people with professional, institutional, or community-level knowledge of the subject being investigated.",
+    "example": "A researcher interviews a provincial education officer to understand challenges in implementing national education policies.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Knowledge Management",
+    "category": "Development",
+    "definition": "The process of creating, organising, sharing, and applying knowledge within an organisation.",
+    "description": "Knowledge management helps institutions retain organisational learning, improve decision-making, preserve institutional memory, and share useful practices among staff and stakeholders.",
+    "example": "An NGO maintains a central repository of evaluation reports, lessons learned, and programme implementation guidelines.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Labour Force Participation",
+    "category": "Economy",
+    "definition": "The proportion of the working-age population that is employed or actively seeking employment.",
+    "description": "The labour force participation rate measures the share of people who are economically active, including both employed individuals and unemployed individuals seeking work.",
+    "example": "An economic survey examines the percentage of working-age women participating in the labour market.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Labour productivity",
+    "category": "Economy",
+    "definition": "The amount of output produced per unit of labour, such as per worker or per hour worked.",
+    "description": "It rises with better skills, technology, equipment and work organisation.",
+    "example": "A factory producing twice as many units per worker after new machinery is installed has higher labour productivity.",
+    "application": "A key driver of long-term economic growth and wage levels studied in development economics.",
+    "related": [
+      "Human capital",
+      "Gross Domestic Product (GDP)"
+    ]
+  },
+  {
+    "term": "Learning Assessment",
+    "category": "Education",
+    "definition": "The process of collecting and interpreting evidence about students' knowledge, skills, and learning progress.",
+    "description": "Learning assessment uses tests, assignments, observations, and other methods to understand student achievement and inform teaching and educational decisions.",
+    "example": "A school administers a reading assessment to determine whether students have achieved the expected literacy competencies.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Learning Outcomes",
+    "category": "Education",
+    "definition": "The knowledge, skills, attitudes, or competencies that learners are expected to develop through education.",
+    "description": "Learning outcomes describe what students should know or be able to demonstrate after completing a lesson, course, or educational programme.",
+    "example": "After a statistics course, students should be able to calculate averages and interpret basic survey results.",
+    "application": "Used to design curricula, lesson plans and the assessments that check whether learning occurred.",
+    "related": [
+      "Curriculum",
+      "Summative assessment"
+    ]
+  },
+  {
+    "term": "Learning Poverty",
+    "category": "Education",
+    "definition": "The inability of a child to read and understand an age-appropriate text by the end of primary education.",
+    "description": "Learning poverty is an indicator used to highlight foundational learning challenges, particularly among children who are not developing basic reading skills by the expected age.",
+    "example": "An education assessment estimates the proportion of children who cannot read and understand a simple text by the end of primary school.",
+    "application": "Used to track progress and target early-grade reading programmes in development and education policy.",
+    "related": [
+      "Educational equity",
+      "Theory of change"
+    ]
+  },
+  {
+    "term": "Likert Scale",
+    "category": "Statistics",
+    "definition": "A rating scale used to measure attitudes, opinions, or perceptions through ordered response categories.",
+    "description": "Likert-type items commonly use responses such as strongly disagree, disagree, neutral, agree, and strongly agree. They are frequently used in questionnaires.",
+    "example": "Teachers rate their confidence in using digital technology on a five-point scale ranging from strongly disagree to strongly agree.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Literature Review",
+    "category": "Research",
+    "definition": "A systematic examination and synthesis of existing research and academic literature on a particular topic.",
+    "description": "A literature review identifies established knowledge, theoretical perspectives, methodological approaches, debates, and gaps that justify further research.",
+    "example": "A postgraduate student reviews previous studies on digital literacy to identify barriers that have not been sufficiently investigated.",
+    "application": "Forms its own chapter in a thesis and justifies the need for the research questions that follow.",
+    "related": [
+      "Academic writing",
+      "Research question"
+    ]
+  },
+  {
+    "term": "Logical framework",
+    "category": "Development",
+    "definition": "A matrix, often called a logframe, that sets out a project's objectives, indicators, means of verification and assumptions.",
+    "description": "It translates a theory of change into a structured table that can be used for planning and monitoring.",
+    "example": "A logframe row linking the indicator “% of trained teachers using new methods” to a classroom observation checklist.",
+    "application": "Required by many donors as part of project design and monitoring and evaluation plans.",
+    "related": [
+      "Theory of change",
+      "Governance"
+    ]
+  },
+  {
+    "term": "Logistic Regression",
+    "category": "Statistics",
+    "definition": "A statistical method used to model the probability of an outcome that has two or more categories.",
+    "description": "Logistic regression examines how explanatory variables are associated with the likelihood of a categorical outcome, commonly a binary outcome.",
+    "example": "A researcher uses logistic regression to examine whether teacher training and internet access are associated with the likelihood of using digital teaching tools.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Longitudinal Study",
+    "category": "Research",
+    "definition": "A research design that collects data from the same population or participants over an extended period.",
+    "description": "Longitudinal studies examine patterns, developments, and changes over time through repeated observations or measurements.",
+    "example": "Researchers follow the same group of students over five years to examine changes in their academic performance.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Macroeconomics",
+    "category": "Economy",
+    "definition": "The branch of economics that studies the behaviour and performance of an economy as a whole.",
+    "description": "Macroeconomics examines broad economic indicators and issues such as inflation, unemployment, economic growth, national income, and fiscal and monetary policy.",
+    "example": "An economist studies how changes in government spending affect national economic growth.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Marginal Cost",
+    "category": "Economy",
+    "definition": "The additional cost of producing one more unit of a good or service.",
+    "description": "Marginal cost measures the change in total production cost resulting from an increase of one unit in output.",
+    "example": "A training provider calculates the additional cost of enrolling one more teacher in a professional development course.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Market Failure",
+    "category": "Economy",
+    "definition": "A situation in which a market does not allocate resources efficiently from a broader social perspective.",
+    "description": "Market failure can result from externalities, public goods, information asymmetry, or market power, potentially creating a need for policy intervention.",
+    "example": "Private providers may underinvest in rural education because the social benefits of education extend beyond the financial returns they can capture.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Mean",
+    "category": "Statistics",
+    "definition": "The arithmetic average of a set of numbers, found by summing values and dividing by how many there are.",
+    "description": "It is sensitive to extreme values (outliers), which can pull it away from the typical case.",
+    "example": "The mean of 2, 4 and 9 is (2+4+9)/3 = 5.",
+    "application": "The standard measure of central tendency reported for roughly normal, interval or ratio data.",
+    "related": [
+      "Median",
+      "Standard deviation"
+    ]
+  },
+  {
+    "term": "Measurement Error",
+    "category": "Statistics",
+    "definition": "The difference between the value recorded by a measurement process and the true value being measured.",
+    "description": "Measurement error can arise from inaccurate instruments, respondent misunderstanding, data entry mistakes, or inconsistent measurement procedures.",
+    "example": "A teacher reports an incorrect number of teaching years because the survey question is unclear.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Median",
+    "category": "Statistics",
+    "definition": "The middle value in an ordered dataset.",
+    "description": "The median divides a dataset into two equal halves and is particularly useful when data contain extreme values or are not normally distributed.",
+    "example": "If five teachers have training hours of 2, 4, 5, 8, and 20, the median is 5 hours.",
+    "application": "Often preferred over the mean for reporting income, house prices or other skewed variables.",
+    "related": [
+      "Mean",
+      "Mode"
+    ]
+  },
+  {
+    "term": "Methodology",
+    "category": "Research",
+    "definition": "The systematic approach and set of methods used to conduct a research study.",
+    "description": "Research methodology explains and justifies the overall research design, data collection methods, sampling procedures, and analytical techniques used to answer research questions.",
+    "example": "A study adopts a mixed-methods methodology combining teacher surveys with interviews.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Microeconomics",
+    "category": "Economy",
+    "definition": "The branch of economics that studies the decisions of individuals, households, and businesses.",
+    "description": "Microeconomics examines how economic actors make decisions about consumption, production, prices, resource allocation, and market interactions.",
+    "example": "An economist studies how households change their spending on education when school-related costs increase.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Missing Data",
+    "category": "Statistics",
+    "definition": "Information that is absent for one or more observations or variables in a dataset.",
+    "description": "Missing data can occur because participants skip questions, records are unavailable, or information is not collected. Researchers must assess its extent and potential impact before analysis.",
+    "example": "A teacher survey dataset contains missing responses for monthly income and years of teaching experience.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Mixed-methods research",
+    "category": "Research",
+    "definition": "Research that deliberately combines quantitative and qualitative methods within one study.",
+    "description": "Common designs include convergent, explanatory sequential and exploratory sequential approaches.",
+    "example": "Running a survey to measure outcomes, then conducting interviews to explain the surprising results.",
+    "application": "Chosen when numbers alone, or words alone, cannot fully answer the research question.",
+    "related": [
+      "Quantitative research",
+      "Qualitative research"
+    ]
+  },
+  {
+    "term": "Mode",
+    "category": "Statistics",
+    "definition": "The most frequently occurring value in a dataset.",
+    "description": "A dataset can have one mode, more than one, or none at all if every value is unique.",
+    "example": "In the dataset 3, 5, 5, 7, 9, the mode is 5.",
+    "application": "Most useful for categorical data where a mean or median cannot be calculated, such as the most common survey response.",
+    "related": [
+      "Mean",
+      "Median"
+    ]
+  },
+  {
+    "term": "Moderator Variable",
+    "category": "Statistics",
+    "definition": "A variable that changes the strength or direction of the relationship between two other variables.",
+    "description": "Moderation occurs when the relationship between an explanatory variable and an outcome differs depending on the level or category of a third variable.",
+    "example": "A researcher examines whether school internet access moderates the relationship between teacher training and digital literacy.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Monetary policy",
+    "category": "Economy",
+    "definition": "A central bank's actions to control the money supply and interest rates.",
+    "description": "It is typically used to manage inflation and support stable economic growth.",
+    "example": "A central bank raising interest rates to slow down rising inflation.",
+    "application": "Studied alongside fiscal policy when analysing a country's overall macroeconomic management.",
+    "related": [
+      "Fiscal policy",
+      "Inflation"
+    ]
+  },
+  {
+    "term": "Monitoring",
+    "category": "Development",
+    "definition": "The continuous and systematic tracking of programme activities, outputs, and progress.",
+    "description": "Monitoring provides regular information about implementation performance, helping programme managers identify challenges and make timely adjustments.",
+    "example": "An NGO regularly tracks the number of teacher training sessions conducted and teachers attending them.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Multicollinearity",
+    "category": "Statistics",
+    "definition": "A statistical problem in which two or more independent variables are highly correlated with one another.",
+    "description": "Multicollinearity can make regression coefficients unstable and difficult to interpret, reducing the reliability of estimates of individual predictor effects.",
+    "example": "A researcher finds that teachers' years of experience and age are highly associated when analysing factors related to teaching performance.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Multistage Sampling",
+    "category": "Statistics",
+    "definition": "A sampling method that selects participants through multiple stages of sampling.",
+    "description": "Multistage sampling involves selecting groups or geographical units first, followed by smaller units or individuals within those selected groups.",
+    "example": "A researcher selects districts, then schools within those districts, and finally teachers within the selected schools.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Natural Experiment",
+    "category": "Research",
+    "definition": "A research situation in which an external event or policy creates conditions resembling an experiment without direct random assignment by researchers.",
+    "description": "Natural experiments use naturally occurring differences in exposure to examine potential causal effects, although the validity of conclusions depends on the circumstances of the event and study design.",
+    "example": "Researchers examine differences in educational outcomes following a policy change that affected some regions but not others.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Nominal Variable",
+    "category": "Statistics",
+    "definition": "A categorical variable whose values represent distinct groups without a natural order.",
+    "description": "Nominal variables classify observations into separate categories that cannot meaningfully be ranked from lowest to highest.",
+    "example": "A survey records teachers' provinces of employment as nominal categories.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Normal Distribution",
+    "category": "Statistics",
+    "definition": "A symmetrical, bell-shaped probability distribution in which values cluster around the mean.",
+    "description": "In a normal distribution, the mean, median, and mode are equal, and observations become less frequent as they move further from the centre.",
+    "example": "A researcher examines whether students' standardised examination scores approximately follow a normal distribution.",
+    "application": "Checked as an assumption before running many parametric statistical tests.",
+    "related": [
+      "Standard deviation",
+      "T-test"
+    ]
+  },
+  {
+    "term": "Normative Analysis",
+    "category": "Economy",
+    "definition": "An approach that evaluates economic or policy issues based on values, judgments, or opinions about what should happen.",
+    "description": "Normative analysis considers desirable outcomes and makes value-based recommendations, unlike positive analysis, which focuses on describing or explaining observable conditions.",
+    "example": "A policy analyst argues that public education funding should prioritise disadvantaged communities to promote fairness.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Null Hypothesis",
+    "category": "Statistics",
+    "definition": "A statistical statement proposing that no significant relationship or difference exists between variables.",
+    "description": "The null hypothesis, commonly represented as H0, provides the starting assumption for statistical hypothesis testing.",
+    "example": "A researcher proposes that there is no statistically significant difference in digital literacy scores between male and female teachers.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Odds Ratio",
+    "category": "Statistics",
+    "definition": "A statistical measure comparing the odds of an outcome occurring between two groups.",
+    "description": "Odds ratios are commonly used in epidemiology and logistic regression to express the association between an exposure or characteristic and an outcome.",
+    "example": "A researcher compares the odds of digital tool adoption between teachers who received training and those who did not.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Ontology",
+    "category": "Academic",
+    "definition": "A researcher's assumption about the nature of reality itself.",
+    "description": "It asks whether reality exists independently of people's beliefs about it, or whether it is socially constructed.",
+    "example": "Assuming unemployment rates exist as objective facts versus assuming poverty is partly defined by shared social meaning.",
+    "application": "Discussed alongside epistemology to explain and justify a study's overall methodological approach.",
+    "related": [
+      "Epistemology",
+      "Paradigm"
+    ]
+  },
+  {
+    "term": "Operational Definition",
+    "category": "Research",
+    "definition": "A precise explanation of how a concept or variable will be measured or identified in a study.",
+    "description": "Operational definitions translate abstract concepts into observable and measurable indicators, helping ensure consistency in data collection and analysis.",
+    "example": "A researcher defines teacher digital literacy as the score obtained from a structured assessment of digital knowledge and practical skills.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Opportunity Cost",
+    "category": "Economy",
+    "definition": "The value of the next-best alternative that is given up when making a decision.",
+    "description": "Opportunity cost reflects the trade-offs involved in allocating limited resources, including money, time, and labour.",
+    "example": "When a government spends additional funds on road construction, the opportunity cost may include education projects that could have received those resources.",
+    "application": "A core concept used to evaluate the trade-offs in any policy or resource-allocation decision.",
+    "related": [
+      "Public expenditure",
+      "Elasticity"
+    ]
+  },
+  {
+    "term": "Ordinal Variable",
+    "category": "Statistics",
+    "definition": "A categorical variable whose values can be arranged in a meaningful order.",
+    "description": "Ordinal variables represent ranked categories, but the distances between categories are not necessarily equal.",
+    "example": "A questionnaire records satisfaction as very dissatisfied, dissatisfied, neutral, satisfied, and very satisfied.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Organisational Capacity",
+    "category": "Development",
+    "definition": "The ability of an organisation to use its resources and systems to achieve its mission and objectives.",
+    "description": "Organisational capacity includes leadership, staffing, management systems, financial resources, technical expertise, communication, and operational processes.",
+    "example": "An NGO strengthens its organisational capacity by improving staff development, financial management, and internal communication.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Outcome",
+    "category": "Development",
+    "definition": "A change or benefit resulting from the implementation of a programme or intervention.",
+    "description": "Outcomes describe changes in knowledge, behaviour, practices, institutional performance, or conditions that occur as a result of programme activities and outputs.",
+    "example": "Improved teaching practices among teachers following a professional development programme represent an educational outcome.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Outlier",
+    "category": "Statistics",
+    "definition": "An observation that differs substantially from the general pattern of values in a dataset.",
+    "description": "Outliers may result from genuine variation, measurement errors, or data entry mistakes. Researchers should investigate them before deciding how to handle them.",
+    "example": "A dataset records one teacher as having 150 years of teaching experience, which is identified as a potential data entry error.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Output",
+    "category": "Development",
+    "definition": "A direct product or service delivered through programme activities.",
+    "description": "Outputs are the immediate results of implemented activities and are generally more directly controllable by programme implementers than longer-term outcomes.",
+    "example": "The number of teachers who complete a digital literacy training course is a programme output.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "P-value",
+    "category": "Statistics",
+    "definition": "The probability of obtaining results at least as extreme as yours if the null hypothesis were true.",
+    "description": "A small p-value suggests the observed data would be unusual under the null hypothesis, not that the null hypothesis is definitely false.",
+    "example": "A p-value of .03 means a result this extreme (or more) would occur about 3% of the time if there were truly no effect.",
+    "application": "Compared against a pre-chosen significance level, commonly .05, to decide whether to reject the null hypothesis.",
+    "related": [
+      "Statistical significance",
+      "Hypothesis"
+    ]
+  },
+  {
+    "term": "Panel Data",
+    "category": "Statistics",
+    "definition": "A dataset containing observations on the same individuals, organisations, or units across multiple time periods.",
+    "description": "Panel data combine cross-sectional and time-series information, allowing researchers to examine changes over time while accounting for differences between units.",
+    "example": "A researcher collects annual student performance data from the same schools over five consecutive years.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Paradigm",
+    "category": "Academic",
+    "definition": "A broad worldview that combines a researcher's ontology, epistemology and preferred methods.",
+    "description": "Common paradigms include positivism, interpretivism, critical theory and pragmatism.",
+    "example": "A pragmatist paradigm selects whichever quantitative or qualitative methods best answer the research question.",
+    "application": "Named early in a thesis to show the philosophical basis for the chosen research design.",
+    "related": [
+      "Epistemology",
+      "Ontology"
+    ]
+  },
+  {
+    "term": "Participatory Research",
+    "category": "Research",
+    "definition": "A research approach that actively involves participants in the research process.",
+    "description": "Participatory research encourages communities or relevant stakeholders to contribute to defining research questions, collecting information, interpreting findings, and developing solutions.",
+    "example": "Community members work with researchers to identify local barriers to education and develop recommendations for improving school access.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Pedagogy",
+    "category": "Education",
+    "definition": "The method and practice of teaching, especially how children and young people are taught.",
+    "description": "It covers how a teacher structures lessons, explains ideas and manages a classroom.",
+    "example": "Using small-group discussion instead of lecturing to teach a difficult concept.",
+    "application": "A central topic in education research evaluating which teaching practices improve learning.",
+    "related": [
+      "Andragogy",
+      "Formative assessment"
+    ]
+  },
+  {
+    "term": "Peer Review",
+    "category": "Academic",
+    "definition": "The evaluation of academic work by other experts in the same or a related field.",
+    "description": "Peer review assesses the quality, originality, relevance, and methodological rigour of scholarly research before publication or academic acceptance.",
+    "example": "A journal sends a submitted research article to two independent experts for evaluation before deciding whether to publish it.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Per Capita",
+    "category": "Economy",
+    "definition": "A measure expressing a total quantity relative to the number of people in a population.",
+    "description": "Per capita calculations divide an aggregate value by population size to provide an average amount per person, commonly used in economic and development indicators.",
+    "example": "Researchers calculate education expenditure per capita by dividing total education spending by the relevant population.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Performance Indicator",
+    "category": "Development",
+    "definition": "A measurable variable used to assess the performance or progress of an organisation, programme, or activity.",
+    "description": "Performance indicators help track whether activities and objectives are being achieved and support management, accountability, and evidence-based decisions.",
+    "example": "The percentage of teachers completing professional development training is used as a performance indicator.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Pilot Study",
+    "category": "Research",
+    "definition": "A small-scale preliminary study conducted to test the feasibility of a larger research project.",
+    "description": "Pilot studies help researchers identify weaknesses in research instruments, procedures, recruitment strategies, and data collection processes before full implementation.",
+    "example": "A researcher tests a teacher questionnaire with 15 participants before distributing it to 150 teachers.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Policy Analysis",
+    "category": "Development",
+    "definition": "The systematic examination of public policies to understand their design, implementation, effectiveness, and consequences.",
+    "description": "Policy analysis evaluates policy problems, available alternatives, expected outcomes, costs, and potential impacts to support evidence-informed decision-making.",
+    "example": "A researcher analyses whether a national teacher training policy adequately addresses digital skills gaps in rural schools.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Policy Evaluation",
+    "category": "Development",
+    "definition": "The systematic assessment of a policy's design, implementation, results, and overall value.",
+    "description": "Policy evaluation examines whether a policy addresses its intended problem, achieves its objectives, uses resources effectively, and produces expected or unexpected consequences.",
+    "example": "Researchers evaluate whether a national scholarship policy has improved access to higher education among low-income students.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Policy Implementation",
+    "category": "Development",
+    "definition": "The process of translating an approved policy into practical actions, programmes, and services.",
+    "description": "Policy implementation involves allocating resources, assigning responsibilities, coordinating institutions, and carrying out activities to achieve policy objectives.",
+    "example": "A national digital education policy is implemented through teacher training, infrastructure investment, and the provision of digital learning resources.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Population",
+    "category": "Statistics",
+    "definition": "The complete group of individuals, objects, or observations that a research study intends to investigate.",
+    "description": "A population defines the full group to which researchers aim to describe or generalise their findings.",
+    "example": "All primary school teachers working in a particular province constitute the target population of an education study.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Post-test",
+    "category": "Education",
+    "definition": "An assessment administered after an educational activity or intervention to measure learning or performance.",
+    "description": "Post-tests help determine what participants know or can demonstrate after an intervention and may be compared with pre-test results to examine changes.",
+    "example": "Teachers complete a post-test after digital literacy training to assess their knowledge of basic computer applications.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Poverty Rate",
+    "category": "Economy",
+    "definition": "The percentage of a population living below a defined poverty threshold.",
+    "description": "Poverty rates are used to measure the prevalence of poverty within a population and assess changes in economic and social well-being.",
+    "example": "A national statistical agency calculates the percentage of households whose income or consumption falls below the national poverty line.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Pre-test",
+    "category": "Education",
+    "definition": "An assessment conducted before an educational activity or intervention to establish participants' initial knowledge or skills.",
+    "description": "Pre-tests provide baseline information that can be compared with subsequent assessments to examine learning progress or intervention-related changes.",
+    "example": "Teachers complete a pre-test before a digital skills course to measure their initial knowledge.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Primary Data",
+    "category": "Research",
+    "definition": "Original information collected directly by researchers for a particular study.",
+    "description": "Primary data are obtained through methods such as surveys, interviews, observations, experiments, and focus group discussions.",
+    "example": "A researcher conducts interviews with school principals to collect original information about school management practices.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Probability Sampling",
+    "category": "Statistics",
+    "definition": "A sampling approach in which every population member has a known, non-zero chance of selection.",
+    "description": "Probability sampling uses random selection methods to reduce selection bias and support statistical generalisation from a sample to a population.",
+    "example": "A researcher randomly selects 150 teachers from a complete list of eligible teachers.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Process Evaluation",
+    "category": "Development",
+    "definition": "An evaluation that examines how a programme is designed, delivered, and implemented.",
+    "description": "Process evaluation investigates implementation activities, participation, delivery quality, contextual influences, and barriers to understand how a programme operates in practice.",
+    "example": "An evaluator examines whether teacher training sessions were delivered as planned and whether participating teachers received the intended support.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Propensity Score Matching",
+    "category": "Statistics",
+    "definition": "A statistical technique used to match treated and untreated individuals with similar estimated probabilities of receiving an intervention.",
+    "description": "Propensity score matching attempts to improve comparability between groups in observational studies by balancing observed characteristics associated with treatment assignment.",
+    "example": "An evaluator matches schools participating in an education programme with non-participating schools that have similar baseline characteristics.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Public expenditure",
+    "category": "Economy",
+    "definition": "The total spending by government on goods, services, infrastructure and transfers.",
+    "description": "It is funded through taxation, borrowing or aid, and is a key tool of fiscal policy.",
+    "example": "A government's public expenditure on health as a share of its total budget.",
+    "application": "Analysed to assess government priorities and the fiscal space available for development programmes.",
+    "related": [
+      "Fiscal policy",
+      "Opportunity cost"
+    ]
+  },
+  {
+    "term": "Qualitative Research",
+    "category": "Research",
+    "definition": "A research approach that explores experiences, perceptions, meanings, and social processes using non-numerical data.",
+    "description": "Qualitative research commonly uses interviews, focus group discussions, observations, and document analysis to develop an in-depth understanding of a research topic.",
+    "example": "A researcher interviews rural teachers to understand their experiences and challenges in using digital technologies.",
+    "application": "Suited to research questions beginning with how or why, or exploring a topic not yet well understood.",
+    "related": [
+      "Quantitative research",
+      "Triangulation"
+    ]
+  },
+  {
+    "term": "Quantitative Research",
+    "category": "Research",
+    "definition": "A research approach that collects and analyses numerical data to examine patterns, relationships, and differences.",
+    "description": "Quantitative research uses structured instruments, statistical techniques, and measurable variables to answer research questions and test hypotheses.",
+    "example": "A researcher surveys 200 teachers and uses SPSS to examine their digital literacy scores.",
+    "application": "Suited to research questions asking how much, how many, or whether a relationship exists.",
+    "related": [
+      "Qualitative research",
+      "Sampling"
+    ]
+  },
+  {
+    "term": "Random Sampling",
+    "category": "Statistics",
+    "definition": "A sampling technique in which participants are selected through a random process.",
+    "description": "Random sampling reduces the influence of personal selection preferences and gives eligible population members a defined chance of inclusion.",
+    "example": "A researcher uses a random number generator to select 100 teachers from a provincial teacher database.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Regression",
+    "category": "Statistics",
+    "definition": "A statistical method for predicting a numeric outcome from one or more predictor variables.",
+    "description": "Simple regression uses one predictor; multiple regression uses several at once.",
+    "example": "Predicting exam scores from study hours, attendance and prior grades together.",
+    "application": "Widely used in both quantitative social science and economics to model relationships and predictions.",
+    "related": [
+      "Correlation",
+      "Independent variable"
+    ]
+  },
+  {
+    "term": "Regression Analysis",
+    "category": "Statistics",
+    "definition": "A statistical technique used to examine relationships between an outcome variable and one or more explanatory variables.",
+    "description": "Regression analysis estimates how changes in explanatory variables are associated with changes in an outcome, while accounting for other included variables.",
+    "example": "A researcher uses multiple regression to examine whether teacher age, training attendance, and technology access are associated with digital literacy scores.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Reliability",
+    "category": "Research",
+    "definition": "The consistency and stability of a research measurement or instrument.",
+    "description": "Reliability indicates whether an instrument produces consistent results under similar conditions. It can be examined through methods such as test-retest reliability and internal consistency.",
+    "example": "A researcher uses Cronbach's alpha to assess the internal consistency of a questionnaire measuring teacher digital literacy.",
+    "application": "Checked statistically using measures such as Cronbach's alpha for survey scales.",
+    "related": [
+      "Validity",
+      "Research design"
+    ]
+  },
+  {
+    "term": "Research Design",
+    "category": "Research",
+    "definition": "The overall plan or structure used to answer research questions.",
+    "description": "Research design specifies how a study will be conducted, including its approach, sampling strategy, data collection methods, and analytical procedures.",
+    "example": "A researcher adopts a cross-sectional survey design to investigate digital literacy among primary school teachers.",
+    "application": "Described in detail in a methodology chapter and justified against the research questions.",
+    "related": [
+      "Research question",
+      "Mixed-methods research"
+    ]
+  },
+  {
+    "term": "Research Gap",
+    "category": "Research",
+    "definition": "An area of knowledge that has not been sufficiently investigated or addressed by existing research.",
+    "description": "Research gaps may involve unanswered questions, underrepresented populations, methodological limitations, or topics requiring further investigation.",
+    "example": "Existing studies examine teachers' digital literacy in urban schools, but limited research addresses the challenges faced by teachers in remote communities.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Research objectives",
+    "category": "Research",
+    "definition": "Specific, actionable statements of what a study intends to achieve.",
+    "description": "They break the research question down into smaller, logically connected steps.",
+    "example": "“To measure current feedback practices” and “to test their association with motivation scores” as two objectives under one research question.",
+    "application": "Listed early in a proposal to show how the study will be carried out in practice.",
+    "related": [
+      "Research question",
+      "Research design"
+    ]
+  },
+  {
+    "term": "Research Question",
+    "category": "Research",
+    "definition": "A clearly formulated question that a research study aims to answer.",
+    "description": "Research questions guide the scope, methodology, data collection, and analysis of a study and should be relevant, focused, and researchable.",
+    "example": "What are the main barriers affecting primary school teachers' digital literacy in rural Cambodia?",
+    "application": "Drives every later decision about design, sampling, data collection and analysis.",
+    "related": [
+      "Research design",
+      "Research objectives"
+    ]
+  },
+  {
+    "term": "Research Validity",
+    "category": "Research",
+    "definition": "The extent to which a research instrument, method, or study accurately measures or investigates what it intends to examine.",
+    "description": "Validity concerns the appropriateness and accuracy of research measurements and conclusions. Different forms include content, construct, and criterion validity.",
+    "example": "Education experts review a questionnaire to determine whether its questions adequately measure teachers' digital literacy.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Sample",
+    "category": "Statistics",
+    "definition": "A subset of a population selected for participation in a research study.",
+    "description": "Researchers study samples to obtain information about larger populations when collecting data from every population member is impractical.",
+    "example": "A researcher selects 150 teachers from a population of 500 teachers to participate in a survey.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Sampling",
+    "category": "Research",
+    "definition": "The process of selecting who or what will be included in a study from a larger population.",
+    "description": "Probability sampling supports generalisation; purposive or convenience sampling is common in qualitative work.",
+    "example": "Randomly selecting 300 households from a national list for a survey.",
+    "application": "Described in the methodology chapter, including the size and justification of the sample.",
+    "related": [
+      "Generalisability",
+      "Mixed-methods research"
+    ]
+  },
+  {
+    "term": "Sampling error",
+    "category": "Statistics",
+    "definition": "The difference between a sample statistic and the true population value, caused by studying a sample rather than the whole population.",
+    "description": "It shrinks as sample size increases, but can never be fully eliminated except by studying the entire population.",
+    "example": "Two different random samples of 100 voters from the same population will rarely produce exactly the same estimate.",
+    "application": "Distinguished from bias, which sampling error does not fix no matter how large the sample.",
+    "related": [
+      "Standard error",
+      "Sampling"
+    ]
+  },
+  {
+    "term": "Sampling Frame",
+    "category": "Statistics",
+    "definition": "A list or database identifying the members of a population from which a research sample can be selected.",
+    "description": "A sampling frame provides the practical basis for participant selection and should be as complete and accurate as possible to reduce coverage errors.",
+    "example": "A provincial education department provides a complete list of eligible primary school teachers for a research survey.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Sampling Technique",
+    "category": "Statistics",
+    "definition": "The method used to select participants or observations from a target population.",
+    "description": "Sampling techniques determine how research participants are selected and include probability methods such as simple random sampling and non-probability methods such as purposive sampling.",
+    "example": "A researcher uses purposive sampling to select school principals with experience managing digital education programmes.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Social inclusion",
+    "category": "Development",
+    "definition": "The process of improving the ability of disadvantaged groups to participate fully in society.",
+    "description": "It covers access to services, markets, decision-making and social life, not only income.",
+    "example": "Removing physical and administrative barriers that prevent people with disabilities from accessing a health clinic.",
+    "application": "A cross-cutting theme assessed in most development programme designs and evaluations.",
+    "related": [
+      "Human development",
+      "Institutional capacity"
+    ]
+  },
+  {
+    "term": "Stakeholder Analysis",
+    "category": "Development",
+    "definition": "The process of identifying and assessing individuals or groups who influence or are affected by a programme or policy.",
+    "description": "Stakeholder analysis examines stakeholders' interests, influence, responsibilities, expectations, and relationships to support programme planning and engagement.",
+    "example": "An education project identifies teachers, parents, school principals, education officers, and government officials as key stakeholders.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Standard Deviation",
+    "category": "Statistics",
+    "definition": "A statistical measure indicating how spread out values are around their mean.",
+    "description": "Standard deviation describes the variability of numerical data. A larger standard deviation indicates greater dispersion, while a smaller value indicates that observations are closer to the mean.",
+    "example": "A researcher calculates the standard deviation of examination scores to understand how much students' results vary.",
+    "application": "Used to describe spread and is a key ingredient in calculating a t-test or confidence interval.",
+    "related": [
+      "Variance",
+      "Mean"
+    ]
+  },
+  {
+    "term": "Standard error",
+    "category": "Statistics",
+    "definition": "The standard deviation of a sample statistic's distribution across many hypothetical samples.",
+    "description": "It estimates how much a statistic, such as a sample mean, would vary from sample to sample.",
+    "example": "A smaller standard error means a sample mean is likely a more precise estimate of the true population mean.",
+    "application": "Used to construct confidence intervals and test statistics such as t and z.",
+    "related": [
+      "Confidence interval",
+      "Sampling error"
+    ]
+  },
+  {
+    "term": "Statistical significance",
+    "category": "Statistics",
+    "definition": "A result unlikely to have occurred by chance alone, judged against a chosen significance level.",
+    "description": "It depends on sample size as well as the size of an effect, so a tiny effect can be statistically significant in a very large sample.",
+    "example": "A result described as “significant at p < .05” is unlikely under the null hypothesis, but may still be practically small.",
+    "application": "Always reported alongside an effect size so readers can judge practical, not just statistical, importance.",
+    "related": [
+      "P-value",
+      "Hypothesis"
+    ]
+  },
+  {
+    "term": "Summative assessment",
+    "category": "Education",
+    "definition": "An assessment used to judge learning at the end of a unit, course or programme.",
+    "description": "Its purpose is to measure and record achievement, often for grading or certification.",
+    "example": "A final exam or end-of-year national test.",
+    "application": "Commonly used as the outcome variable when evaluating whether an education intervention worked.",
+    "related": [
+      "Formative assessment",
+      "Learning outcomes"
+    ]
+  },
+  {
+    "term": "Sustainable Development",
+    "category": "Development",
+    "definition": "Development that meets present needs without compromising the ability of future generations to meet their own needs.",
+    "description": "Sustainable development integrates economic progress, social inclusion, and environmental protection to promote long-term well-being.",
+    "example": "A rural education programme develops local teacher capacity so schools can maintain improvements after external project support ends.",
+    "application": "Organised globally around the Sustainable Development Goals used to guide and measure development programmes.",
+    "related": [
+      "Human development",
+      "Governance"
+    ]
+  },
+  {
+    "term": "T-test",
+    "category": "Statistics",
+    "definition": "A statistical test that compares means when the population standard deviation is unknown.",
+    "description": "One-sample, independent-samples and paired versions exist, each suited to a different comparison.",
+    "example": "Comparing average test scores between a treatment class and a control class.",
+    "application": "One of the most common inferential tests used in small-to-moderate sample quantitative research.",
+    "related": [
+      "ANOVA",
+      "Hypothesis"
+    ]
+  },
+  {
+    "term": "Theoretical framework",
+    "category": "Academic",
+    "definition": "The established theory or theories that underpin your study's questions, design and interpretation.",
+    "description": "Unlike a conceptual framework, it draws on a named, pre-existing theory from your discipline.",
+    "example": "Using Bandura's social learning theory to frame a study of peer influence on student behaviour.",
+    "application": "Used to justify why certain variables or relationships were chosen, and to interpret results in a wider academic context.",
+    "related": [
+      "Conceptual framework",
+      "Paradigm"
+    ]
+  },
+  {
+    "term": "Theory of Change",
+    "category": "Development",
+    "definition": "A model explaining how and why a programme is expected to achieve its intended results.",
+    "description": "A theory of change connects programme inputs, activities, outputs, outcomes, and long-term impact while identifying assumptions and external conditions.",
+    "example": "A programme assumes that teacher training and classroom support will improve teaching practices and eventually contribute to better student learning.",
+    "application": "Required in most development programme proposals and used as the backbone of an evaluation design.",
+    "related": [
+      "Logical framework",
+      "Development effectiveness"
+    ]
+  },
+  {
+    "term": "Triangulation",
+    "category": "Research",
+    "definition": "The use of multiple methods, data sources, researchers, or perspectives to examine a research question.",
+    "description": "Triangulation strengthens the credibility of research findings by comparing and combining evidence from different sources or approaches.",
+    "example": "A researcher compares teacher survey findings with interview responses and classroom observations to understand digital literacy barriers.",
+    "application": "Used especially in qualitative and mixed-methods research to support trustworthiness.",
+    "related": [
+      "Mixed-methods research",
+      "Validity"
+    ]
+  },
+  {
+    "term": "Unemployment Rate",
+    "category": "Economy",
+    "definition": "The percentage of the labour force that is unemployed but actively seeking and available for work.",
+    "description": "The unemployment rate is an economic indicator used to assess labour market conditions and employment opportunities.",
+    "example": "An economic report examines changes in the national unemployment rate to understand labour market performance.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Validity",
+    "category": "Research",
+    "definition": "The extent to which a measurement or research procedure accurately represents what it is intended to measure.",
+    "description": "Validity ensures that research instruments and conclusions are appropriate for their intended purpose and supported by relevant evidence.",
+    "example": "A researcher checks whether a digital literacy assessment actually measures teachers' ability to use digital tools rather than simply their familiarity with technology terminology.",
+    "application": "Assessed throughout a study's design, instruments and reported conclusions.",
+    "related": [
+      "Reliability",
+      "Generalisability"
+    ]
+  },
+  {
+    "term": "Variable",
+    "category": "Statistics",
+    "definition": "A characteristic or attribute that can take different values across individuals, objects, or observations.",
+    "description": "Variables are central to statistical analysis and can be classified into types such as categorical, numerical, independent, and dependent variables.",
+    "example": "In a teacher survey, age, gender, years of experience, and digital literacy scores are variables.",
+    "application": "",
+    "related": []
+  },
+  {
+    "term": "Variance",
+    "category": "Statistics",
+    "definition": "A statistical measure that describes how far data values are spread around their mean.",
+    "description": "Variance is calculated as the average squared deviation from the mean, using a population or sample formula depending on the data.",
+    "example": "A researcher calculates the variance of student test scores to examine differences in academic performance.",
+    "application": "Rarely reported directly, but underlies most inferential statistics including regression and ANOVA.",
+    "related": [
+      "Standard deviation",
+      "ANOVA"
+    ]
+  }
+]

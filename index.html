@@ -50,6 +50,8 @@ document.getElementById("navgrid").innerHTML=CARDS.map(function(c){
   return '<a class="navcard" style="--c:var(--'+c[3]+')" href="'+c[0]+'"><h2>'+c[1]+'</h2><p>'+c[2]+'</p></a>';
 }).join("");
 
+App.loadGlossary().catch(function(){}); // warm the cache so the first search feels instant
+
 var q=document.getElementById("q"),res=document.getElementById("results");
 function show(list){
   if(!list.length){res.hidden=true;res.innerHTML="";return}
@@ -58,9 +60,15 @@ function show(list){
   }).join("");
   res.hidden=false;
 }
-q.addEventListener("input",function(){show(App.searchIndex(q.value))});
+function runSearch(){
+  var val=q.value;
+  App.searchIndex(val).then(function(list){
+    if(q.value===val)show(list); // ignore stale results from an earlier keystroke
+  });
+}
+q.addEventListener("input",runSearch);
 q.addEventListener("blur",function(){setTimeout(function(){res.hidden=true},150)});
-q.addEventListener("focus",function(){if(q.value)show(App.searchIndex(q.value))});
+q.addEventListener("focus",function(){if(q.value)runSearch()});
 </script>
 </body>
 </html>
