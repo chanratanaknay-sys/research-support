@@ -46,7 +46,10 @@ function renderHeader(current){
 }
 function renderFooter(){
   var host=$("site-footer");if(!host)return;
-  host.innerHTML='<div class="wrap">These guides are starting points. Always follow your university\u2019s rules and your supervisor\u2019s advice, and read the original sources for anything you cite. <a href="index.html">Back to home</a></div>';
+  host.innerHTML='<div class="wrap">'+
+    '<p style="margin:0 0 .5rem">These guides are starting points. Always follow your university\u2019s rules and your supervisor\u2019s advice, and read the original sources for anything you cite. <a href="index.html">Back to home</a></p>'+
+    '<p class="footer-credit" style="margin:0">Created by Chanratanak Nay</p>'+
+  '</div>';
 }
 
 /* ---------------- key-points disclosure (shared behaviour) ---------------- */

@@ -171,6 +171,7 @@ table.stat td.cell-touch{background:var(--hover);outline:2px solid var(--accent)
 .recbox .recfield h4{margin:0 0 .25rem;font:700 .95rem var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .recbox .recfield p,.recbox .recfield ul{margin:0}
 footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.92rem}
+.footer-credit{font-size:.85rem;opacity:.8}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media (max-width:30rem){
   .header-top{padding:.6rem 0 .2rem}
