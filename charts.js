@@ -98,10 +98,6 @@ function pieChart(labels,values,opts){
     body+='<path d="'+d+'" fill="'+col(i)+'" stroke="var(--bg)" stroke-width="1.5"/>';
     a0=a1;
   });
-  if(opts.legend!==false){
-    var ly=14;
-    body+=labels.map(function(l,i){var row='<rect x="'+(w-96)+'" y="'+(ly+i*16-9)+'" width="9" height="9" fill="'+col(i)+'"/>'+txt(w-82,ly+i*16,l,{anchor:"start",size:9});return row}).join("");
-  }
   return svgWrap(w,h,body,opts.label);
 }
 
