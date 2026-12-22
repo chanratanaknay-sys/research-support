@@ -39,9 +39,10 @@ App.renderFooter();
 var CARDS=[
 ["shelves.html","Shelves","Guides to quantitative and qualitative research, by topic and level.","quant"],
 ["roadmap.html","Roadmap & checklist","The order most projects follow, with a trackable task under every stage.","write"],
-["glossary.html","Glossary","Nearly 200 terms across six categories: academic, education, development, economy, research and statistics.","qual"],
+["glossary.html","Glossary","Nearly 70 terms across six categories: academic, education, development, economy, research and statistics.","qual"],
 ["helper.html","Decision helper","A guided, multi-step questionnaire that builds a full research-direction recommendation.","mixed"],
 ["calculators.html","Calculators","A catalogue of four focused calculators: p-values, critical values and sample sizes.","quant"],
+["dataviz.html","Data visualisation","A library of 20 chart types, a chart-choosing guide, and good vs misleading examples.","edu"],
 ["software.html","Software help","Free and paid tools for data collection and analysis.","write"],
 ["journals.html","Journals & data","Directories to journals, databases and open datasets.","qual"],
 ["tables.html","Stat tables","t, z and p-value reference tables, with interactive cell highlighting.","mixed"]
@@ -51,6 +52,7 @@ document.getElementById("navgrid").innerHTML=CARDS.map(function(c){
 }).join("");
 
 App.loadGlossary().catch(function(){}); // warm the cache so the first search feels instant
+App.loadVisualisations().catch(function(){});
 
 var q=document.getElementById("q"),res=document.getElementById("results");
 function show(list){

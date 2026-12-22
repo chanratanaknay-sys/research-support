@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Visualisation — The Research Reading Room</title>
+<script>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("rrr-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap page">
+  <h1>Data Visualisation</h1>
+  <p class="lead">Explore different types of charts and graphs used to communicate research findings. Learn how to select appropriate visualisations, present data effectively, and interpret statistical information.</p>
+  <p>Good visualisation turns a table of numbers into something a reader can actually use: it helps researchers spot patterns during analysis, helps programme teams track progress in monitoring and evaluation, and helps decision-makers act on evidence quickly. Choosing the wrong chart, or presenting the right chart poorly, can just as easily hide a finding or mislead a reader — the sections below cover both halves of that problem.</p>
+
+  <section id="library">
+    <h2>A. Chart library</h2>
+    <p class="lead">A reference library of 20 chart types. Search or filter, then open any card for the full explanation.</p>
+    <div class="search" style="max-width:28rem;margin-bottom:1rem">
+      <input id="vq" type="search" placeholder="Search chart names and purposes" aria-label="Search charts" autocomplete="off" disabled>
+    </div>
+    <div class="chips" id="vcats" role="group" aria-label="Filter by category"></div>
+    <p class="small" id="vstatus">Loading chart library\u2026</p>
+    <div class="vizgrid" id="vizgrid"></div>
+    <p class="empty" id="vizempty" hidden>No charts match that search.</p>
+  </section>
+
+  <section id="choose">
+    <h2>B. Choosing the right visualisation</h2>
+    <p class="lead">Start from what you are trying to show, not from a chart you already like. Search or scan the list below, then open a result for the full guidance.</p>
+    <div class="search" style="max-width:28rem;margin-bottom:1rem">
+      <input id="gq" type="search" placeholder="Search by objective, e.g. 'trend' or 'proportion'" aria-label="Search the chart-choosing guide" autocomplete="off">
+    </div>
+    <div id="guide-list"></div>
+  </section>
+
+  <section id="statviz">
+    <h2>C. Statistical data visualisation</h2>
+    <p class="lead">Visuals do not replace statistical results \u2014 they make them easier to check and explain. Each concept below links to the chart types that commonly display it.</p>
+    <div class="grid" id="statviz-cards"></div>
+  </section>
+
+  <section id="principles">
+    <h2>D. Data presentation principles</h2>
+    <p class="lead">Good practice that applies to almost any chart you make:</p>
+    <ul class="principle-list" id="principle-list"></ul>
+    <h3 style="margin-top:1.6rem">Good versus misleading: the same data, two y-axes</h3>
+    <p class="lead">Both charts below show identical values. Only the y-axis starting point changes \u2014 yet the "misleading" version makes a small difference look dramatic.</p>
+    <div class="comparepair" id="comparepair"></div>
+  </section>
+
+  <section id="software-viz">
+    <h2>E. Software and practical applications</h2>
+    <p class="lead">Short introductions only \u2014 these are starting points for your own further reading, not full tutorials.</p>
+    <div class="grid" id="software-cards"></div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="app.js"></script>
+<script src="charts.js"></script>
+<script>
+App.renderHeader("dataviz.html");
+App.renderFooter();
+var $=App.$;
+var VIZ=[], CATS_ORDER=["basic","statistical","advanced"];
+var CAT_LABEL={basic:"Basic charts",statistical:"Statistical charts",advanced:"Advanced & specialised"};
+var vcat="all", vq=(App.qp("q")||"").toLowerCase();
+$("vq").value=App.qp("q")||"";
+
+/* ---------------- A. chart library ---------------- */
+function vchips(){
+  var cats=["all"].concat(CATS_ORDER);
+  $("vcats").innerHTML=cats.map(function(c){
+    return '<button type="button" class="chip" data-k="'+c+'" aria-pressed="'+(c===vcat)+'">'+(c==="all"?"All charts":CAT_LABEL[c])+'</button>';
+  }).join("");
+}
+function vmatches(v){
+  if(vcat!=="all"&&v.category!==vcat)return false;
+  if(!vq)return true;
+  return (v.name+" "+v.description+" "+v.purpose+" "+v.whenToUse).toLowerCase().indexOf(vq)>-1;
+}
+function thumb(entry){
+  var opts=Object.assign({},entry.chartData.opts,{w:220,h:138,showLabels:entry.chartData.args[0]&&entry.chartData.args[0].length<=6,labels:false});
+  try{ return Charts[entry.renderer].apply(null, entry.chartData.args.concat([opts])); }
+  catch(e){ return '<svg viewBox="0 0 220 138"></svg>'; }
+}
+function renderLibrary(){
+  var filtered=VIZ.filter(vmatches);
+  $("vizempty").hidden=filtered.length>0;
+  $("vizgrid").innerHTML=filtered.map(function(v){
+    return '<button type="button" class="vizcard" data-id="'+v.id+'"><span class="chart-thumb">'+thumb(v)+'</span>'+
+      '<span class="vizcat">'+CAT_LABEL[v.category]+'</span><h3>'+v.name+'</h3><p>'+v.purpose+'</p></button>';
+  }).join("");
+}
+$("vcats").addEventListener("click",function(e){var k=e.target.getAttribute("data-k");if(!k)return;vcat=k;vchips();renderLibrary()});
+$("vq").addEventListener("input",function(e){vq=e.target.value.trim().toLowerCase();renderLibrary()});
+$("vizgrid").addEventListener("click",function(e){
+  var card=e.target.closest&&e.target.closest(".vizcard");
+  if(card)openChartDetail(card.getAttribute("data-id"));
+});
+vchips();
+
+/* ---------------- chart detail modal (with live-editable example for 4 chart types) ---------------- */
+function fieldRow(label,value){return "<dt>"+label+"</dt><dd>"+value+"</dd>"}
+function openChartDetail(id){
+  var v=VIZ.filter(function(x){return x.id===id})[0];
+  if(!v)return;
+  var liveArgs=JSON.parse(JSON.stringify(v.chartData.args));
+  var bigOpts=Object.assign({},v.chartData.opts,{w:460,h:280});
+  function draw(){return Charts[v.renderer].apply(null, liveArgs.concat([bigOpts])); }
+  var editorHTML="";
+  if(v.interactive){
+    var labels = liveArgs[0];
+    var values = v.renderer==="lineChart" ? liveArgs[1][0].values : liveArgs[1];
+    editorHTML='<p class="small" style="margin-top:1rem"><b>Try it:</b> change a value and watch the chart redraw.</p>'+
+      '<div class="editgrid">'+labels.map(function(l,i){return '<div><label>'+l+'</label><input type="number" data-i="'+i+'" value="'+values[i]+'"></div>'}).join("")+'</div>';
+  }
+  var bodyHTML='<p class="vizcat" style="color:var(--accent-deep)">'+CAT_LABEL[v.category]+'</p>'+
+    '<div class="chart-detail-visual" id="modal-chart">'+draw()+'</div>'+
+    (v.note?'<p class="small">'+v.note+'</p>':'')+
+    '<div class="vizfields"><dl>'+
+      fieldRow("Description",v.description)+
+      fieldRow("Purpose",v.purpose)+
+      fieldRow("When to use",v.whenToUse)+
+      fieldRow("Suitable data",v.dataTypes)+
+      fieldRow("Interpretation",v.interpretation)+
+      fieldRow("Advantages",v.advantages)+
+      fieldRow("Limitations",v.limitations)+
+      fieldRow("Example",v.example)+
+    '</dl></div>'+editorHTML;
+  App.openModal(v.name,bodyHTML);
+  if(v.interactive){
+    var host=$("modal-host");
+    var setter2 = v.renderer==="lineChart"
+      ? function(i,val){liveArgs[1][0].values[i]=val}
+      : function(i,val){liveArgs[1][i]=val};
+    host.querySelectorAll(".editgrid input").forEach(function(inp){
+      inp.addEventListener("input",function(){
+        var i=+inp.getAttribute("data-i"), val=parseFloat(inp.value);
+        if(isNaN(val))return;
+        setter2(i,val);
+        $("modal-chart").innerHTML=draw();
+      });
+    });
+  }
+}
+
+App.loadVisualisations().then(function(data){
+  VIZ=data;
+  $("vstatus").hidden=true;
+  $("vq").disabled=false;
+  renderLibrary();
+  renderGuide();
+  renderStatViz();
+}).catch(function(){
+  $("vstatus").textContent="The chart library could not be loaded (visualisations.json). If you are viewing this file directly from disk, try it through a local server or the live GitHub Pages site instead.";
+});
+
+/* ---------------- B. choosing the right visualisation ---------------- */
+var GUIDE=[
+{obj:"Comparing values across categories",chart:"column"},
+{obj:"Comparing categories with long labels",chart:"bar"},
+{obj:"Showing a trend over time",chart:"line"},
+{obj:"Emphasising magnitude or a cumulative total over time",chart:"area"},
+{obj:"Examining the distribution of one numeric variable",chart:"histogram"},
+{obj:"Comparing distributions across groups",chart:"boxplot"},
+{obj:"Exploring the relationship between two numeric variables",chart:"scatter"},
+{obj:"Exploring a relationship plus a third numeric measure",chart:"bubble"},
+{obj:"Showing proportions of a whole (few categories)",chart:"pie"},
+{obj:"Showing proportions of a whole with many categories",chart:"treemap"},
+{obj:"Identifying patterns across two categorical variables",chart:"heatmap"},
+{obj:"Showing geographic variation",chart:"choropleth"},
+{obj:"Showing how a total builds up or breaks down",chart:"waterfall"},
+{obj:"Showing stage-by-stage drop-off in a process",chart:"funnel"},
+{obj:"Comparing several criteria for one or two subjects",chart:"radar"},
+{obj:"Showing population structure by age and sex",chart:"pyramid"},
+{obj:"Showing flows between categories",chart:"sankey"},
+{obj:"Showing an estimate with its uncertainty",chart:"errorbar"}
+];
+function renderGuide(){
+  var q=($("gq").value||"").toLowerCase();
+  var rows=GUIDE.filter(function(g){
+    var v=VIZ.filter(function(x){return x.id===g.chart})[0];
+    return !q||(g.obj+" "+(v?v.name:"")).toLowerCase().indexOf(q)>-1;
+  });
+  $("guide-list").innerHTML=rows.map(function(g){
+    var v=VIZ.filter(function(x){return x.id===g.chart})[0];
+    return '<button type="button" class="guide-row" data-id="'+g.chart+'"><span class="objective">'+g.obj+' \u2192</span><span class="chartname">'+(v?v.name:g.chart)+'</span></button>';
+  }).join("")||'<p class="empty">No matches.</p>';
+}
+$("gq").addEventListener("input",renderGuide);
+$("guide-list").addEventListener("click",function(e){
+  var row=e.target.closest&&e.target.closest(".guide-row");
+  if(row)openChartDetail(row.getAttribute("data-id"));
+});
+
+/* ---------------- C. statistical data visualisation ---------------- */
+var STATVIZ=[
+{t:"Descriptive statistics & frequency distributions",d:"Before testing anything, see the shape of your data.",charts:["histogram","density"]},
+{t:"Central tendency & variability",d:"Compare typical values and spread across groups at a glance.",charts:["boxplot","errorbar"]},
+{t:"Correlation",d:"See whether, and how strongly, two numeric variables move together.",charts:["scatter"]},
+{t:"Regression",d:"A fitted line on a scatter plot shows a predicted relationship, not just a raw pattern.",charts:["scatter"]},
+{t:"Group comparisons",d:"Compare distributions, not just averages, across experimental or demographic groups.",charts:["boxplot","column"]},
+{t:"Outliers",d:"Individual points far from the rest are easiest to spot visually, not in a table.",charts:["boxplot","scatter"]},
+{t:"Confidence intervals & statistical significance",d:"Showing the margin of error alongside an estimate keeps interpretation honest.",charts:["errorbar"]}
+];
+function renderStatViz(){
+  $("statviz-cards").innerHTML=STATVIZ.map(function(s){
+    return '<div class="card"><h3>'+s.t+'</h3><p>'+s.d+'</p><p class="small">Related charts: '+
+      s.charts.map(function(id){var v=VIZ.filter(function(x){return x.id===id})[0];return v?'<button type="button" class="chip" data-id="'+id+'" style="padding:.25rem .7rem;font-size:.82rem">'+v.name+'</button>':''}).join(" ")+
+      '</p></div>';
+  }).join("");
+}
+$("statviz-cards").addEventListener("click",function(e){
+  var chip=e.target.closest&&e.target.closest("[data-id]");
+  if(chip)openChartDetail(chip.getAttribute("data-id"));
+});
+
+/* ---------------- D. presentation principles + good-vs-misleading example ---------------- */
+var PRINCIPLES=["Choose the chart type that matches your analytical objective, not the one you find most visually appealing.",
+"Write a specific, meaningful title that states the finding, not just the variable names.","Label every axis, including its units.",
+"Use a legend only when there is more than one series, and keep it close to the data.","Choose colours for clarity, not decoration \u2014 use colour to group or highlight, not to fill space.",
+"Keep gridlines, borders and backgrounds minimal so the data stands out.","Remove chart elements that do not help the reader (unnecessary 3D, heavy borders, excess decimal places).",
+"Start numeric axes at zero unless you have a specific, clearly labelled reason not to.","Always state your data source and the date it covers.",
+"Use the same colours, fonts and chart styles for the same variables across an entire report or presentation."];
+document.getElementById("principle-list").innerHTML=PRINCIPLES.map(function(p){return "<li>"+p+"</li>"}).join("");
+
+(function(){
+  var categories=["Programme A","Programme B","Programme C"], values=[82,85,79];
+  var bad=Charts.barChart(categories,values,{w:260,h:170,yMin:75,label:"Truncated axis exaggerates the difference"});
+  var good=Charts.barChart(categories,values,{w:260,h:170,yMin:0,label:"Zero baseline shows the true, modest difference"});
+  document.getElementById("comparepair").innerHTML=
+    '<div class="comparebox bad"><span class="tag">Misleading</span>'+bad+'<p class="small">The y-axis starts at 75, so a 6-point difference fills the whole chart and looks dramatic.</p></div>'+
+    '<div class="comparebox good"><span class="tag">Good practice</span>'+good+'<p class="small">The y-axis starts at 0, showing the same 6-point difference at its true, modest scale.</p></div>';
+})();
+
+/* ---------------- E. software ---------------- */
+var VSW=[
+["Microsoft Excel","Quick bar, line, pie and scatter charts with manual formatting control.","Everyday reports and small datasets where speed matters more than advanced statistical charts."],
+["IBM SPSS Statistics","Chart Builder produces publication-style statistical charts (box plots, histograms, error bars) directly from your analysis output.","Academic quantitative research already being analysed in SPSS."],
+["Microsoft Power BI","Interactive dashboards with filters, drill-downs and live data connections.","Ongoing monitoring dashboards shared with a team or management."],
+["Tableau","Drag-and-drop interface for polished, highly interactive charts and maps, including choropleths.","Exploratory data analysis and interactive public-facing reports."],
+["R","Packages such as ggplot2 give precise, reproducible control over every chart element.","Academic research needing publication-quality, scriptable and reproducible graphics."],
+["Python","Libraries such as matplotlib and seaborn integrate visualisation directly into a data-analysis workflow.","Research combining statistical analysis and visualisation in one reproducible script."]
+];
+document.getElementById("software-cards").innerHTML=VSW.map(function(x){
+  return '<div class="card"><h3>'+x[0]+'</h3><p>'+x[1]+'</p><p class="small">'+x[2]+'</p></div>';
+}).join("");
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 (function(global){
 "use strict";
 var PAGES=[["index.html","Home"],["shelves.html","Shelves"],["roadmap.html","Roadmap & checklist"],["glossary.html","Glossary"],
-["helper.html","Decision helper"],["calculators.html","Calculators"],
+["helper.html","Decision helper"],["calculators.html","Calculators"],["dataviz.html","Data visualisation"],
 ["software.html","Software"],["journals.html","Journals & data"],["tables.html","Stat tables"]];
 
 function $(id){return document.getElementById(id)}
@@ -189,6 +189,49 @@ function loadGlossary(){
   }
   return _glossaryPromise;
 }
+var _vizPromise=null;
+function loadVisualisations(){
+  if(!_vizPromise){
+    _vizPromise=fetch("visualisations.json").then(function(r){
+      if(!r.ok)throw new Error("visualisations.json failed to load ("+r.status+")");
+      return r.json();
+    });
+  }
+  return _vizPromise;
+}
+
+/* ---------------- shared accessible modal (used by the Data Visualisation chart detail view) ---------------- */
+var _modalLastFocus=null;
+function ensureModalHost(){
+  var host=$("modal-host");
+  if(!host){
+    host=document.createElement("div");
+    host.id="modal-host";
+    document.body.appendChild(host);
+  }
+  return host;
+}
+function openModal(titleHTML,bodyHTML){
+  _modalLastFocus=document.activeElement;
+  var host=ensureModalHost();
+  host.innerHTML='<div class="modal-backdrop"><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">'+
+    '<button type="button" class="modal-close" aria-label="Close">\u2715</button>'+
+    '<div id="modal-title" class="modal-title">'+titleHTML+'</div>'+
+    '<div class="modal-body">'+bodyHTML+'</div></div></div>';
+  var backdrop=host.querySelector(".modal-backdrop"), panel=host.querySelector(".modal-panel");
+  function close(){
+    host.innerHTML="";
+    document.removeEventListener("keydown",onKey);
+    if(_modalLastFocus&&typeof _modalLastFocus.focus==="function")_modalLastFocus.focus();
+  }
+  function onKey(e){if(e.key==="Escape")close()}
+  backdrop.addEventListener("click",function(e){if(e.target===backdrop)close()});
+  host.querySelector(".modal-close").addEventListener("click",close);
+  document.addEventListener("keydown",onKey);
+  panel.focus();
+  return close;
+}
+function closeModal(){var host=$("modal-host");if(host)host.innerHTML=""}
 
 /* ---------------- shared math for calculators and tables ---------------- */
 function lg(x){var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5],y=x,t=x+5.5,s=1.000000000190015,j;t-=(x+.5)*Math.log(t);for(j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/x)}
@@ -220,18 +263,22 @@ function searchIndex(query){
     if((c.name+" "+c.desc).toLowerCase().indexOf(query)>-1)
       out.push({label:c.name,hint:"Calculator",href:"calc-"+c.id+".html"});
   });
-  return loadGlossary().then(function(gloss){
+  return Promise.all([loadGlossary().catch(function(){return []}),loadVisualisations().catch(function(){return []})]).then(function(res){
+    var gloss=res[0],viz=res[1];
     gloss.forEach(function(g){
       if((g.term+" "+g.definition+" "+g.description).toLowerCase().indexOf(query)>-1)
         out.push({label:g.term,hint:"Glossary \u00b7 "+g.category,href:"glossary.html?q="+encodeURIComponent(g.term)});
     });
+    viz.forEach(function(v){
+      if((v.name+" "+v.description+" "+v.purpose).toLowerCase().indexOf(query)>-1)
+        out.push({label:v.name,hint:"Chart \u00b7 "+v.category,href:"dataviz.html?q="+encodeURIComponent(v.name)});
+    });
     return out.slice(0,8);
-  }).catch(function(){
-    return out.slice(0,8); // glossary.json unavailable; still return shelf/calculator matches
   });
 }
 
 global.App={$:$,store:store,qp:qp,renderHeader:renderHeader,renderFooter:renderFooter,kpHTML:kpHTML,wireKp:wireKp,enableCellTouch:enableCellTouch,
   SHELVES:SHELVES,CODE:CODE,LEVEL:LEVEL,R:R,C:C,STAGES:STAGES,SW:SW,LK:LK,JD:JD,CALCS:CALCS,GLCATS:GLCATS,loadGlossary:loadGlossary,
+  loadVisualisations:loadVisualisations,openModal:openModal,closeModal:closeModal,
   p2:p2,phi:phi,critical:critical,searchIndex:searchIndex};
 })(window);
