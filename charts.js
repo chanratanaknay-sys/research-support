@@ -8,9 +8,9 @@ var PALETTE=["var(--accent)","var(--quant)","var(--qual)","var(--mixed)","var(--
 function col(i){return PALETTE[((i%PALETTE.length)+PALETTE.length)%PALETTE.length]}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function scale(v,d0,d1,r0,r1){if(d1===d0)return (r0+r1)/2;return r0+(v-d0)*(r1-r0)/(d1-d0)}
-function svgWrap(w,h,inner,label){return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+esc(label||"Chart")+'">'+inner+'</svg>'}
+function svgWrap(w,h,inner,label){return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid meet" font-family="var(--sans)" role="img" aria-label="'+esc(label||"Chart")+'">'+inner+'</svg>'}
 function axis(x0,y0,x1,y1){return '<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'" stroke="var(--line)" stroke-width="1"/><line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="'+y1+'" stroke="var(--line)" stroke-width="1"/>'}
-function txt(x,y,s,opts){opts=opts||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(opts.size||10)+'" fill="var(--muted)" text-anchor="'+(opts.anchor||"middle")+'"'+(opts.transform?' transform="'+opts.transform+'"':'')+'>'+esc(s)+'</text>'}
+function txt(x,y,s,opts){opts=opts||{};return '<text x="'+x+'" y="'+y+'" font-family="var(--sans)" font-size="'+(opts.size||10)+'" fill="var(--muted)" text-anchor="'+(opts.anchor||"middle")+'"'+(opts.transform?' transform="'+opts.transform+'"':'')+'>'+esc(s)+'</text>'}
 
 /* ---------- 1. bar / column chart (also used for histogram via opts.continuous) ---------- */
 function barChart(categories,values,opts){

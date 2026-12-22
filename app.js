@@ -8,7 +8,13 @@ function $(id){return document.getElementById(id)}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function qp(name){try{return new URLSearchParams(location.search).get(name)||""}catch(e){return ""}}
 
-var LOGO_SVG='<svg class="logo" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.5,9 C11.5,7 6.5,7.5 4.5,9.5 L4.5,20.5 C6.5,18.5 11.5,18 16.5,20 C21.5,18 26.5,18.5 28.5,20.5 L28.5,9.5 C26.5,7.5 21.5,7 16.5,9 Z"/><line x1="16.5" y1="9" x2="16.5" y2="20"/><line x1="7.5" y1="11.5" x2="13" y2="10.5"/><line x1="7.5" y1="14.5" x2="13" y2="13.8"/><line x1="7.5" y1="17.3" x2="13" y2="16.8"/><circle cx="24.5" cy="10.5" r="3" stroke-width="1.4"/><line x1="26.6" y1="12.6" x2="29" y2="15"/></svg>';
+var LOGO_SVG='<svg class="logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+
+  '<circle cx="16" cy="16" r="12" stroke-width="1.6"/>'+
+  '<line x1="26.5" y1="16" x2="24.3" y2="16" stroke-width="1.3"/><line x1="7.7" y1="16" x2="5.5" y2="16" stroke-width="1.3"/>'+
+  '<path d="M16,16 L11,16 L16,5.5 L21,16 Z" fill="currentColor" stroke="none"/>'+
+  '<path d="M16,16 L11,16 L16,26.5 L21,16 Z" fill="none" stroke-width="1.4"/>'+
+  '<circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none"/>'+
+'</svg>';
 
 function setTheme(t){
   document.documentElement.setAttribute("data-theme",t);
@@ -32,7 +38,7 @@ function renderHeader(current){
   var host=$("site-header");if(!host)return;
   var nav=PAGES.map(function(p){return '<a href="'+p[0]+'"'+(p[0]===current?' aria-current="page"':'')+'>'+p[1]+'</a>'}).join("");
   host.innerHTML='<div class="wrap header-top">'+
-      '<a class="brandbox" href="index.html">'+LOGO_SVG+'<span class="brand">The Research Reading Room</span></a>'+
+      '<a class="brandbox" href="index.html">'+LOGO_SVG+'<span class="brand">The Research Compass</span></a>'+
       '<button id="theme" class="theme-toggle" type="button"></button>'+
     '</div>'+
     '<div class="wrap"><nav class="topnav" aria-label="Sections">'+nav+'</nav></div>';
