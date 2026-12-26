@@ -1,8 +1,13 @@
 (function(global){
 "use strict";
-var PAGES=[["index.html","Home"],["shelves.html","Shelves"],["roadmap.html","Roadmap & checklist"],["glossary.html","Glossary"],
-["helper.html","Decision helper"],["calculators.html","Calculators"],["dataviz.html","Data visualisation"],
-["software.html","Software"],["journals.html","Journals & data"],["tables.html","Stat tables"]];
+var NAV_GROUPS=[
+{label:null,pages:[["index.html","Home"]]},
+{label:"Learn",pages:[["shelves.html","Shelves"],["glossary.html","Glossary"],["roadmap.html","Roadmap & checklist"]]},
+{label:"Plan",pages:[["helper.html","Decision helper"]]},
+{label:"Analyse",pages:[["calculators.html","Calculators"],["tables.html","Stat tables"],["dataviz.html","Data visualisation"]]},
+{label:"Write",pages:[["shelves.html?shelf=write","Writing guides"]]},
+{label:"Resources",pages:[["software.html","Software"],["journals.html","Journals & data"]]}
+];
 
 function $(id){return document.getElementById(id)}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
@@ -36,7 +41,11 @@ function initTheme(){
 }
 function renderHeader(current){
   var host=$("site-header");if(!host)return;
-  var nav=PAGES.map(function(p){return '<a href="'+p[0]+'"'+(p[0]===current?' aria-current="page"':'')+'>'+p[1]+'</a>'}).join("");
+  var nav=NAV_GROUPS.map(function(g){
+    var label=g.label?('<span class="nav-group-label">'+g.label+'</span>'):"";
+    var links=g.pages.map(function(p){return '<a href="'+p[0]+'"'+(p[0]===current?' aria-current="page"':'')+'>'+p[1]+'</a>'}).join("");
+    return label+links;
+  }).join("");
   host.innerHTML='<div class="wrap header-top">'+
       '<a class="brandbox" href="index.html">'+LOGO_SVG+'<span class="brand">The Research Compass</span></a>'+
       '<button id="theme" class="theme-toggle" type="button"></button>'+
@@ -123,6 +132,40 @@ var STAGES=[
 {t:"Analyse your data.",d:"Use the method you named in your proposal and keep a record of each decision.",tasks:[7]},
 {t:"Write up and reflect.",d:"Report what you found, what limits it, and what comes next.",tasks:[]}
 ];
+
+/* ---------------- further reading (Phase 1: academic credibility) ----------------
+   Only populated where a source was actually verified or strongly matched this session.
+   Deliberately left out rather than invented for: "Classroom action research",
+   "Using education and development data", and the Economy/Education glossary categories. */
+var FIELD_2024="Field, A. (2024). <i>Discovering Statistics Using IBM SPSS Statistics</i> (6th ed.). SAGE.";
+var SAUNDERS_2023="Saunders, M., Lewis, P., & Thornhill, A. (2023). <i>Research Methods for Business Students</i> (9th ed.). Pearson.";
+var CRESWELL_2018="Creswell, J. W., & Creswell, J. D. (2018). <i>Research Design: Qualitative, Quantitative, and Mixed Methods Approaches</i> (5th ed.). SAGE.";
+var PATTON_2014="Patton, M. Q. (2014). <i>Qualitative Research &amp; Evaluation Methods</i> (4th ed.). SAGE.";
+var OWL="Purdue Online Writing Lab. <a href=\"https://owl.purdue.edu\" target=\"_blank\" rel=\"noopener noreferrer\">owl.purdue.edu</a>";
+var BRYMAN_2012="Bryman, A. (2012). <i>Social Research Methods</i> (4th ed.). Oxford University Press.";
+var BETTEREVAL="BetterEvaluation. <a href=\"https://www.betterevaluation.org\" target=\"_blank\" rel=\"noopener noreferrer\">betterevaluation.org</a>; OECD DAC Network on Development Evaluation criteria.";
+var FURTHER_READING={
+"Variables and measurement":FIELD_2024,"t-tests explained":FIELD_2024,"z-tests explained":FIELD_2024,
+"Critical values and rejection regions":FIELD_2024,"Descriptive and inferential statistics":FIELD_2024,
+"Hypotheses, p-values and effect sizes":FIELD_2024,"Simple and multiple regression":FIELD_2024,"ANOVA":FIELD_2024,
+"Sampling for beginners":SAUNDERS_2023,"Designing a survey":SAUNDERS_2023,"Questionnaire validation":SAUNDERS_2023,
+"What qualitative research is for":PATTON_2014,"Interviews and focus groups":PATTON_2014,
+"Thematic analysis step by step":"Braun, V., &amp; Clarke, V. (2006). Using thematic analysis in psychology. <i>Qualitative Research in Psychology, 3</i>(2), 77\u201391.",
+"Trustworthiness in qualitative work":"Lincoln, Y. S., &amp; Guba, E. G. (1985). <i>Naturalistic Inquiry</i>. SAGE.",
+"Grounded theory":"Glaser, B. G., &amp; Strauss, A. L. (1967). <i>The Discovery of Grounded Theory</i>. Aldine; Charmaz, K. (2006). <i>Constructing Grounded Theory</i>. SAGE.",
+"Case study design":"Yin, R. K. (2018). <i>Case Study Research and Applications: Design and Methods</i> (6th ed.). SAGE.",
+"Choosing a mixed methods design":CRESWELL_2018,"Writing research questions":CRESWELL_2018,
+"Structure of a research proposal":CRESWELL_2018,"Writing a methodology chapter":CRESWELL_2018,
+"Writing a literature review":OWL,"Referencing and managing sources":OWL,
+"Research ethics essentials":BRYMAN_2012,
+"Evaluating an education programme":"Rossi, P. H., Lipsey, M. W., &amp; Freeman, H. E. <i>Evaluation: A Systematic Approach</i>. SAGE.",
+"Researching in development settings":BETTEREVAL
+};
+var FURTHER_READING_GLOSSARY={"Academic":CRESWELL_2018,"Research":CRESWELL_2018+" "+SAUNDERS_2023,"Statistics":FIELD_2024,"Development":BETTEREVAL};
+function furtherReadingHTML(citation){
+  if(!citation)return "";
+  return '<div class="further-reading"><span class="fr-label">Further reading</span><p>'+citation+'</p></div>';
+}
 
 var SW=[["SPSS","Menu-driven statistics, often licensed by universities.","Paste the syntax of each step so you keep a record of your analysis.","https://www.ibm.com/products/spss-statistics"],
 ["R and RStudio","Free, powerful statistics and graphs.","Steeper to learn. Start with a short beginner course and one small dataset.","https://www.r-project.org"],
@@ -289,5 +332,6 @@ function searchIndex(query){
 global.App={$:$,store:store,qp:qp,renderHeader:renderHeader,renderFooter:renderFooter,kpHTML:kpHTML,wireKp:wireKp,enableCellTouch:enableCellTouch,
   SHELVES:SHELVES,CODE:CODE,LEVEL:LEVEL,R:R,C:C,STAGES:STAGES,SW:SW,LK:LK,JD:JD,CALCS:CALCS,GLCATS:GLCATS,loadGlossary:loadGlossary,
   loadVisualisations:loadVisualisations,openModal:openModal,closeModal:closeModal,
+  FURTHER_READING:FURTHER_READING,FURTHER_READING_GLOSSARY:FURTHER_READING_GLOSSARY,furtherReadingHTML:furtherReadingHTML,
   p2:p2,phi:phi,critical:critical,searchIndex:searchIndex};
 })(window);

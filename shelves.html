@@ -23,12 +23,14 @@
 
 <script src="app.js"></script>
 <script>
-App.renderHeader("shelves.html");
-App.renderFooter();
 var $=App.$,R=App.R,SHELVES=App.SHELVES,CODE=App.CODE,LEVEL=App.LEVEL;
-var shelf="all",q=(App.qp("q")||"").toLowerCase();
-$("q").value=App.qp("q")||"";
 var SH=Object.assign({all:"All shelves"},SHELVES);
+var shelfParam=App.qp("shelf");
+var shelf=(shelfParam&&SHELVES[shelfParam])?shelfParam:"all";
+var q=(App.qp("q")||"").toLowerCase();
+$("q").value=App.qp("q")||"";
+App.renderHeader(shelf==="write"?"shelves.html?shelf=write":"shelves.html");
+App.renderFooter();
 
 function chips(){
   $("chips").innerHTML=Object.keys(SH).map(function(k){
@@ -41,7 +43,7 @@ function render(){
     var hay=b.t+" "+b.d+" "+b.p.join(" ");
     if((shelf!=="all"&&b.s!==shelf)||!match(hay))return"";
     n++;i++;
-    return '<article class="book" data-s="'+b.s+'"><p class="call">'+CODE[b.s]+' '+b.l+' \u00b7 '+LEVEL[b.l]+'</p><h3>'+b.t+'</h3><p>'+b.d+'</p>'+App.kpHTML("kp-"+i,b.p)+'</article>';
+    return '<article class="book" data-s="'+b.s+'"><p class="call">'+CODE[b.s]+' '+b.l+' \u00b7 '+LEVEL[b.l]+'</p><h3>'+b.t+'</h3><p>'+b.d+'</p>'+App.kpHTML("kp-"+i,b.p)+App.furtherReadingHTML(App.FURTHER_READING[b.t])+'</article>';
   }).join("");
   $("none").hidden=n>0;
 }

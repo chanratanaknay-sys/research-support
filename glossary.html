@@ -16,6 +16,7 @@
     <input id="q" type="search" placeholder="Search terms and definitions" aria-label="Search glossary" autocomplete="off" disabled>
   </div>
   <div class="chips" id="cats" role="group" aria-label="Filter by category"></div>
+  <div id="catreading"></div>
   <div class="azindex" id="az" aria-label="Jump to letter"></div>
   <p class="small" id="status">Loading glossary\u2026</p>
   <div id="list"></div>
@@ -37,6 +38,7 @@ function chips(){
   $("cats").innerHTML=CATS.map(function(c){
     var k=c==="All categories"?"all":c;
     return '<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+(k===cat)+'">'+c+'</button>'}).join("");
+  $("catreading").innerHTML=App.furtherReadingHTML(App.FURTHER_READING_GLOSSARY[cat]);
 }
 function shelfColorFor(c){
   return {academic:"mixed",education:"edu",development:"write",economy:"quant",research:"qual",statistics:"quant"}[(c||"").toLowerCase()]||"accent";
