@@ -11,22 +11,95 @@
 <body>
 <div id="site-header"></div>
 
-<main>
+<main class="home">
 <div class="wrap hero">
-  <h1>A quiet place to learn how research works.</h1>
-  <p>Short, plain-language guides for master's students starting out with quantitative and qualitative research.</p>
+  <h1>Navigate Your Research with Confidence.</h1>
+  <p>The Research Compass is a practical research-support platform designed to help students and researchers navigate every stage of the research process — from developing research ideas and selecting methodologies to analysing data and communicating findings.</p>
+  <div class="hero-ctas">
+    <a class="btn primary" href="#categories">Explore Research Tools</a>
+    <a class="btn" href="#journey">Start Your Research Journey</a>
+  </div>
   <div class="searchwrap">
     <form class="search" role="search" onsubmit="return false">
-      <input id="q" type="search" placeholder="Search guides and terms, e.g. sampling, coding, p-value" aria-label="Search guides and glossary" autocomplete="off">
+      <input id="q" type="search" placeholder="Search guides, terms and tools" aria-label="Search the site" autocomplete="off">
     </form>
     <div class="results" id="results" hidden></div>
   </div>
 </div>
 
-<div class="wrap">
-  <p class="section-label">Browse the library</p>
-  <div class="navgrid" id="navgrid"></div>
-</div>
+<section id="categories" aria-labelledby="cat-h">
+  <div class="wrap">
+    <h2 id="cat-h">What do you need to do?</h2>
+    <p class="lead">Five areas, one for each kind of research task.</p>
+    <div class="catgrid">
+      <article class="catcard" style="--c:var(--quant)">
+        <span class="caticon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2.2-1.4-5-1.9-8-1v12c3-.9 5.8-.4 8 1 2.2-1.4 5-1.9 8-1V6c-3-.9-5.8-.4-8 1ZM12 7v12"/></svg></span>
+        <h3><a class="catmain" href="shelves.html">Learn</a></h3>
+        <p>Build your research knowledge, understand academic concepts, and explore research methodologies.</p>
+        <ul class="catlinks" aria-label="Learn pages"><li><a href="shelves.html">Shelves</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="roadmap.html">Roadmap &amp; Checklist</a></li></ul>
+      </article>
+      <article class="catcard" style="--c:var(--edu)">
+        <span class="caticon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.3" width="6" height="3" rx="1"/><path d="M8 10.5h8M8 14h8M8 17.5h5"/></svg></span>
+        <h3><a class="catmain" href="helper.html">Plan</a></h3>
+        <p>Turn your research ideas into a structured plan and make informed methodological decisions.</p>
+        <ul class="catlinks" aria-label="Plan pages"><li><a href="helper.html">Decision Helper</a></li><li><a href="calculators.html">Calculators</a></li></ul>
+      </article>
+      <article class="catcard" style="--c:var(--mixed)">
+        <span class="caticon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h3v6H4zM10.4 11h3v9h-3zM16.8 7h3v13h-3zM5.5 9.5 12 6.5 18.3 2.8"/></svg></span>
+        <h3><a class="catmain" href="tables.html">Analyse</a></h3>
+        <p>Understand your data, explore statistical methods, and present your findings effectively.</p>
+        <ul class="catlinks" aria-label="Analyse pages"><li><a href="tables.html">Statistical Tables</a></li><li><a href="dataviz.html">Data Visualisation</a></li></ul>
+      </article>
+      <article class="catcard" style="--c:var(--write)">
+        <span class="caticon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 2.8a2.1 2.1 0 0 1 2.9 2.9L7.5 17.6l-4.3 1.1 1.1-4.3ZM3 21h18"/></svg></span>
+        <h3><a class="catmain" href="shelves.html?shelf=write">Write</a></h3>
+        <p>Strengthen your academic writing, organize your arguments, and communicate research findings.</p>
+        <ul class="catlinks" aria-label="Write pages"><li><a href="shelves.html?shelf=write">Writing Guides</a></li></ul>
+      </article>
+      <article class="catcard" style="--c:var(--qual)">
+        <span class="caticon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5v-14l3-1.8 1 1.8v14ZM10 20.5v-16l3-1.3 1 1.3v16ZM16 20.5V7l3-.9 1 .9v13.5Z"/></svg></span>
+        <h3><a class="catmain" href="software.html">Resources</a></h3>
+        <p>Discover useful research software, academic journals, datasets, and external research resources.</p>
+        <ul class="catlinks" aria-label="Resources pages"><li><a href="software.html">Software</a></li><li><a href="journals.html">Journals &amp; Data</a></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="journey" aria-labelledby="journey-h">
+  <div class="wrap">
+    <h2 id="journey-h">Your Research Journey</h2>
+    <p class="lead">Most projects move through these stages, often looping back as ideas develop.</p>
+    <ol class="journey">
+      <li><a href="shelves.html"><b>Explore</b><span>Understand research concepts and identify a research direction.</span></a></li>
+      <li><a href="helper.html"><b>Plan</b><span>Develop research questions and select appropriate methodologies.</span></a></li>
+      <li><a href="tables.html"><b>Analyse</b><span>Process, examine, and interpret research data.</span></a></li>
+      <li><a href="shelves.html?shelf=write"><b>Write</b><span>Structure your academic work and communicate your findings.</span></a></li>
+      <li><a href="software.html"><b>Discover</b><span>Find supporting tools, journals, datasets, and other resources.</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="feat-h">
+  <div class="wrap">
+    <h2 id="feat-h">Explore Featured Tools</h2>
+    <div class="featured" id="featured"></div>
+  </div>
+</section>
+
+<section aria-labelledby="know-h">
+  <div class="wrap">
+    <h2 id="know-h">Research Knowledge</h2>
+    <ul class="spotlight" id="spotlight"></ul>
+  </div>
+</section>
+
+<section aria-labelledby="about-h">
+  <div class="wrap about">
+    <h2 id="about-h">About The Research Compass</h2>
+    <p>The Research Compass is an independent academic support platform designed to make research knowledge, practical tools, and learning resources more accessible to students and researchers. Whether developing a research proposal, selecting a methodology, analysing data, or preparing academic writing, the platform provides resources to support each stage of the research journey.</p>
+  </div>
+</section>
 </main>
 
 <footer id="site-footer"></footer>
@@ -35,24 +108,29 @@
 <script>
 App.renderHeader("index.html");
 App.renderFooter();
-
-var CARDS=[
-["shelves.html","Shelves","Guides to quantitative and qualitative research, by topic and level.","quant"],
-["roadmap.html","Roadmap & checklist","The order most projects follow, with a trackable task under every stage.","write"],
-["glossary.html","Glossary","Nearly 70 terms across six categories: academic, education, development, economy, research and statistics.","qual"],
-["helper.html","Decision helper","A guided, multi-step questionnaire that builds a full research-direction recommendation.","mixed"],
-["calculators.html","Calculators","A catalogue of four focused calculators: p-values, critical values and sample sizes.","quant"],
-["dataviz.html","Data visualisation","A library of 20 chart types, a chart-choosing guide, and good vs misleading examples.","edu"],
-["software.html","Software help","Free and paid tools for data collection and analysis.","write"],
-["journals.html","Journals & data","Directories to journals, databases and open datasets.","qual"],
-["tables.html","Stat tables","t, z and p-value reference tables, with interactive cell highlighting.","mixed"]
-];
-document.getElementById("navgrid").innerHTML=CARDS.map(function(c){
-  return '<a class="navcard" style="--c:var(--'+c[3]+')" href="'+c[0]+'"><h2>'+c[1]+'</h2><p>'+c[2]+'</p></a>';
-}).join("");
-
 App.loadGlossary().catch(function(){}); // warm the cache so the first search feels instant
 App.loadVisualisations().catch(function(){});
+
+/* Edit these two lists to change what the homepage highlights: [link, title, description] */
+var FEATURED=[
+["helper.html","Research Decision Helper","Answer a few questions and get a suggested research direction to refine."],
+["calc-samplesize.html","Sample Size Calculator","Estimate how many survey responses your study needs."],
+["tables.html","Statistical Tables","Look up t and z critical values and read p-values."],
+["glossary.html","Glossary","Plain-language definitions of research and statistics terms."]
+];
+var SPOTLIGHT=[
+["shelves.html?q="+encodeURIComponent("What qualitative research is for"),"Qualitative vs. quantitative research","When a question calls for meaning and experience rather than measurement."],
+["glossary.html?term=P-value","Understanding p-values","What a p-value tells you about your data, and what it does not."],
+["shelves.html?q="+encodeURIComponent("Sampling for beginners"),"Sampling methods","How to decide who to study, and how many."],
+["glossary.html?term=Validity","Validity and reliability","Whether you measure the right thing, and measure it consistently."],
+["glossary.html?term="+encodeURIComponent("Conceptual Framework"),"Conceptual frameworks","Showing how the key ideas in your study fit together."]
+];
+document.getElementById("featured").innerHTML=FEATURED.map(function(f){
+  return '<a href="'+f[0]+'"><b>'+f[1]+'</b><span>'+f[2]+'</span><em>Open tool \u2192</em></a>';
+}).join("");
+document.getElementById("spotlight").innerHTML=SPOTLIGHT.map(function(s){
+  return '<li><a href="'+s[0]+'"><b>'+s[1]+'</b><span>'+s[2]+'</span></a></li>';
+}).join("");
 
 var q=document.getElementById("q"),res=document.getElementById("results");
 function show(list){

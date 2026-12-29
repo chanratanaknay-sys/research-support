@@ -2,11 +2,11 @@
 "use strict";
 var NAV_GROUPS=[
 {label:null,pages:[["index.html","Home"]]},
-{label:"Learn",pages:[["shelves.html","Shelves"],["glossary.html","Glossary"],["roadmap.html","Roadmap & checklist"]]},
-{label:"Plan",pages:[["helper.html","Decision helper"]]},
-{label:"Analyse",pages:[["calculators.html","Calculators"],["tables.html","Stat tables"],["dataviz.html","Data visualisation"]]},
-{label:"Write",pages:[["shelves.html?shelf=write","Writing guides"]]},
-{label:"Resources",pages:[["software.html","Software"],["journals.html","Journals & data"]]}
+{label:"Learn",pages:[["shelves.html","Shelves"],["glossary.html","Glossary"],["roadmap.html","Roadmap & Checklist"]]},
+{label:"Plan",pages:[["helper.html","Decision Helper"],["calculators.html","Calculators"]]},
+{label:"Analyse",pages:[["tables.html","Statistical Tables"],["dataviz.html","Data Visualisation"]]},
+{label:"Write",pages:[["shelves.html?shelf=write","Writing Guides"]]},
+{label:"Resources",pages:[["software.html","Software"],["journals.html","Journals & Data"]]}
 ];
 
 function $(id){return document.getElementById(id)}
@@ -39,19 +39,78 @@ function initTheme(){
     setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
   });
 }
+var CHEVRON='<svg class="chevron" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function renderHeader(current){
   var host=$("site-header");if(!host)return;
-  var nav=NAV_GROUPS.map(function(g){
-    var label=g.label?('<span class="nav-group-label">'+g.label+'</span>'):"";
-    var links=g.pages.map(function(p){return '<a href="'+p[0]+'"'+(p[0]===current?' aria-current="page"':'')+'>'+p[1]+'</a>'}).join("");
-    return label+links;
+  var nav=NAV_GROUPS.map(function(g,gi){
+    if(!g.label){
+      var home=g.pages[0];
+      return '<a class="nav-link" href="'+home[0]+'"'+(home[0]===current?' aria-current="page"':'')+'>'+home[1]+'</a>';
+    }
+    if(g.pages.length===1){
+      var p=g.pages[0];
+      return '<a class="nav-link" href="'+p[0]+'"'+(p[0]===current?' aria-current="page"':'')+'>'+g.label+'</a>';
+    }
+    var isCurrent=g.pages.some(function(p){return p[0]===current});
+    var id="dd-"+gi;
+    var links=g.pages.map(function(p){return '<a class="nav-link" href="'+p[0]+'"'+(p[0]===current?' aria-current="page"':'')+'>'+p[1]+'</a>'}).join("");
+    return '<div class="nav-cat-wrap">'+
+      '<button type="button" class="nav-cat-btn'+(isCurrent?' current-group':'')+'" aria-expanded="false" aria-controls="'+id+'">'+g.label+CHEVRON+'</button>'+
+      '<div class="nav-dd" id="'+id+'" data-open="false">'+links+'</div>'+
+    '</div>';
   }).join("");
-  host.innerHTML='<div class="wrap header-top">'+
+  host.innerHTML='<div class="wrap header-bar">'+
       '<a class="brandbox" href="index.html">'+LOGO_SVG+'<span class="brand">The Research Compass</span></a>'+
-      '<button id="theme" class="theme-toggle" type="button"></button>'+
-    '</div>'+
-    '<div class="wrap"><nav class="topnav" aria-label="Sections">'+nav+'</nav></div>';
+      '<nav class="topnav" id="navwrap" aria-label="Sections">'+nav+'</nav>'+
+      '<div class="header-right">'+
+        '<button id="theme" class="theme-toggle" type="button"></button>'+
+        '<button id="navtoggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navwrap" aria-label="Open menu">'+
+          '<svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M1 1.5h18M1 8h18M1 14.5h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'+
+        '</button>'+
+      '</div>'+
+    '</div>';
   initTheme();
+  wireNav(host);
+}
+function wireNav(host){
+  var navToggle=$("navtoggle"),navWrap=$("navwrap");
+  function setDropdown(btn,open){
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    var dd=$(btn.getAttribute("aria-controls"));
+    if(dd)dd.setAttribute("data-open",open?"true":"false");
+  }
+  function closeAll(except){
+    host.querySelectorAll(".nav-cat-btn").forEach(function(btn){if(btn!==except)setDropdown(btn,false)});
+  }
+  function setMenu(open){
+    navToggle.setAttribute("aria-expanded",open?"true":"false");
+    navToggle.setAttribute("aria-label",open?"Close menu":"Open menu");
+    navWrap.classList.toggle("open",open);
+    if(!open)closeAll();
+  }
+  host.addEventListener("click",function(e){
+    var btn=e.target.closest&&e.target.closest(".nav-cat-btn");
+    if(btn){
+      var open=btn.getAttribute("aria-expanded")!=="true";
+      closeAll(btn);setDropdown(btn,open);
+    } else if(e.target.closest&&e.target.closest("#navwrap a")){
+      setMenu(false);
+    }
+  });
+  navToggle.addEventListener("click",function(){setMenu(navToggle.getAttribute("aria-expanded")!=="true")});
+  document.addEventListener("click",function(e){
+    if(!(e.target.closest&&e.target.closest(".nav-cat-wrap")))closeAll();
+  });
+  host.addEventListener("focusout",function(e){
+    var w=e.target.closest&&e.target.closest(".nav-cat-wrap");
+    if(w&&e.relatedTarget&&!w.contains(e.relatedTarget))setDropdown(w.querySelector(".nav-cat-btn"),false);
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    var openBtn=host.querySelector('.nav-cat-btn[aria-expanded="true"]');
+    if(openBtn){setDropdown(openBtn,false);openBtn.focus();return}
+    if(navWrap.classList.contains("open")){setMenu(false);navToggle.focus()}
+  });
 }
 function renderFooter(){
   var host=$("site-footer");if(!host)return;

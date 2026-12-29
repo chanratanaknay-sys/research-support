@@ -98,6 +98,11 @@ App.loadGlossary().then(function(data){
   $("status").hidden=true;
   $("q").disabled=false;
   render();
+  var term=App.qp("term"),el=term&&$("term-"+slug(term));
+  if(el){
+    var btn=el.querySelector(".kp-btn");if(btn)btn.click();
+    if(el.scrollIntoView)el.scrollIntoView({block:"start",behavior:"instant"});
+  }
 }).catch(function(err){
   $("status").textContent="The glossary could not be loaded (glossary.json). If you are viewing this file directly from disk, try it through a local server or the live GitHub Pages site instead.";
 });
