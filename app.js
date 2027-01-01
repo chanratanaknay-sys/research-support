@@ -4,8 +4,8 @@ var NAV_GROUPS=[
 {label:null,pages:[["index.html","Home"]]},
 {label:"Learn",pages:[["shelves.html","Shelves"],["glossary.html","Glossary"],["roadmap.html","Roadmap & Checklist"]]},
 {label:"Plan",pages:[["helper.html","Decision Helper"],["calculators.html","Calculators"]]},
-{label:"Analyse",pages:[["tables.html","Statistical Tables"],["dataviz.html","Data Visualisation"]]},
-{label:"Write",pages:[["shelves.html?shelf=write","Writing Guides"]]},
+{label:"Analyse",pages:[["tables.html","Statistical Tables"],["dataviz.html","Data Visualisation"],["interpret.html","Interpreting Results"]]},
+{label:"Write",pages:[["shelves.html?shelf=write","Writing Guides"],["citing.html","Citing & Referencing"]]},
 {label:"Resources",pages:[["software.html","Software"],["journals.html","Journals & Data"]]}
 ];
 
@@ -369,6 +369,15 @@ function searchIndex(query){
   R.forEach(function(b){
     if((b.t+" "+b.d+" "+b.p.join(" ")).toLowerCase().indexOf(query)>-1)
       out.push({label:b.t,hint:SHELVES[b.s],href:"shelves.html?q="+encodeURIComponent(b.t)});
+  });
+  [["learn","Citations and plagiarism","cite citation plagiarism paraphrasing quotation"],
+   ["intext","In-text citations","apa in-text citation author secondary quote page"],
+   ["refs","APA 7 reference list","apa referencing reference list journal book chapter report website newspaper thesis doi url"],
+   ["quiz","Citation practice quiz","apa citation quiz practice"]].forEach(function(x){
+    if((x[1]+" "+x[2]).toLowerCase().indexOf(query)>-1)out.push({label:x[1],hint:"Citing guide",href:"citing.html#"+x[0]});
+  });
+  [["descriptive","Descriptive statistics","mean median mode standard deviation frequency percentage"],["correlation","Correlation","pearson spearman"],["ttest","Independent samples t-test","levene"],["paired","Paired samples t-test","before after"],["chisquare","Chi-square test","categorical expected"],["regression","Regression","r-squared coefficient predictor"],["qualitative","Qualitative analysis","thematic coding themes nvivo interview"],["writing","Results and discussion chapters","writing findings"]].forEach(function(x){
+    if((x[1]+" "+x[2]+" interpret").toLowerCase().indexOf(query)>-1)out.push({label:x[1],hint:"Interpreting results",href:"interpret.html#"+x[0]});
   });
   CALCS.forEach(function(c){
     if((c.name+" "+c.desc).toLowerCase().indexOf(query)>-1)
